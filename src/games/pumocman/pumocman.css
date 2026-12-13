@@ -1,0 +1,64 @@
+/* Ported from prototypes/pumocman by tools/port/port_pumocman.py; edit here, not there. */
+.pm-root { margin: 0; background: #f1f0f4; overflow: hidden; touch-action: none; }
+.pm-root { font-variant-numeric: tabular-nums; }
+.pm-root canvas { display: block; margin: 0 auto; }
+.pm-root #rk { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; -webkit-overflow-scrolling: touch;
+    display: none; color: #fff; font-family: "Arial Rounded MT Bold", "Trebuchet MS", Verdana, PumoIcons, sans-serif;
+    background: radial-gradient(circle at 15% 0%, #4b1aa8 0, transparent 45%), radial-gradient(circle at 90% 100%, #7a1c9e 0, transparent 40%), linear-gradient(160deg, #24104f, #160a36 60%, #1d0b44); }
+.pm-root #rk.on { display: block; }
+.pm-root #rk * { box-sizing: border-box; }
+.pm-root :where(#rk) button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pm-root .rk-wrap { max-width: 760px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px 40px; }
+.pm-root .rk-card { background: rgba(40,14,100,.72); border: 2px solid #a86bff; border-radius: 26px; box-shadow: 0 0 24px rgba(168,107,255,.45); padding: 20px; }
+.pm-root .rk-h { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0 6px; font-size: clamp(26px, 6vw, 40px); color: #ffd54a; text-shadow: 0 3px 0 #4a0fa8; text-align: center; }
+.pm-root .rk-sub { text-align: center; font-size: clamp(16px, 3.6vw, 20px); color: #e6d7ff; margin: 0 0 14px; }
+.pm-root .rk-sub b { color: #ffd54a; }
+.pm-root .rk-photo { position: relative; width: min(220px, 52vw); aspect-ratio: 1; margin: 0 auto 12px; border-radius: 50%; overflow: hidden; border: 4px solid #ffc61a;
+    box-shadow: 0 0 22px rgba(255,198,26,.55); background: radial-gradient(circle at 50% 35%, #9b4dff, #4a14a8); }
+.pm-root .rk-photo video, .pm-root .rk-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pm-root .rk-photo video { transform: scaleX(-1); }
+.pm-root .rk-photo img.def { object-fit: contain; padding: 14%; }
+.pm-root .rk-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 8px 0; }
+.pm-root .rk-btn { min-height: 48px; padding: 10px 20px; border-radius: 999px; font-size: 18px; background: linear-gradient(#7b2fe0, #4a14a8); border: 2px solid #9b6bff !important; white-space: nowrap; }
+.pm-root .rk-btn.y { background: linear-gradient(#ffe45c, #ffa800); color: #3a1078; border-color: #fff3a6 !important; font-size: 20px; padding: 12px 28px; box-shadow: 0 0 18px rgba(255,200,40,.55); }
+.pm-root .rk-btn.p { background: linear-gradient(#ff4a6a, #d10f3a); border-color: #ff8aa0 !important; }
+.pm-root .rk-btn.s { min-height: 40px; font-size: 15px; padding: 8px 14px; opacity: .85; }
+.pm-root .rk-note { text-align: center; font-size: 14px; color: #c9b5f5; margin: 4px 0 14px; }
+.pm-root .rk-lbl { display: block; font-size: 16px; color: #e6d7ff; margin: 12px 0 6px; text-align: center; }
+.pm-root .rk-name { display: block; width: min(360px, 100%); margin: 0 auto; padding: 12px 16px; font: inherit; font-size: 20px; text-align: center; color: #fff;
+    background: rgba(20,8,50,.7); border: 2px solid #a86bff; border-radius: 16px; outline: none; }
+.pm-root .rk-name:focus { border-color: #ffc61a; box-shadow: 0 0 12px rgba(255,198,26,.5); }
+.pm-root .rk-chip { min-height: 46px; padding: 8px 18px; border-radius: 999px; font-size: 17px; border: 2px solid #7d4dff !important; background: rgba(20,8,50,.6); }
+.pm-root .rk-chip small { display: block; font-size: 12px; opacity: .8; }
+.pm-root .rk-chip.on { background: linear-gradient(#ffe45c, #ffb400); color: #3a1078; border-color: #fff3a6 !important; }
+.pm-root .rk-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 6px 0 14px; }
+.pm-root .rk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pm-root .rk-item { display: grid; grid-template-columns: 44px 58px 1fr auto; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 18px; background: rgba(20,8,50,.55); border: 1.5px solid rgba(168,107,255,.45); }
+.pm-root .rk-item.me { border-color: #ffc61a; box-shadow: 0 0 14px rgba(255,198,26,.45); }
+.pm-root .rk-pos { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; background: #3a1a7a; }
+.pm-root .rk-pos.g1 { background: linear-gradient(#ffe45c, #ffb000); color: #3a1078; }
+.pm-root .rk-pos.g2 { background: linear-gradient(#f2f2ff, #b8b8d8); color: #3a1078; }
+.pm-root .rk-pos.g3 { background: linear-gradient(#ffb37a, #c76a2a); color: #3a1078; }
+.pm-root .rk-av { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 3px solid #a86bff; background: radial-gradient(circle at 50% 35%, #9b4dff, #4a14a8); }
+.pm-root .rk-av.def { object-fit: contain; padding: 7px; }
+.pm-root .rk-who { min-width: 0; }
+.pm-root .rk-who b { display: block; font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pm-root .rk-who span { font-size: 13px; color: #c9b5f5; }
+.pm-root .rk-pts { font-size: 22px; color: #ffd54a; text-align: right; }
+.pm-root .rk-pts small { display: block; font-size: 12px; color: #c9b5f5; }
+.pm-root .rk-empty { text-align: center; padding: 30px 10px; color: #e6d7ff; font-size: 18px; }
+.pm-root .rk-shot { display: none; text-align: center; margin-top: 14px; }
+.pm-root .rk-shot img { max-width: 100%; border-radius: 16px; border: 2px solid #a86bff; }
+.pm-root .rk-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #ffc61a; color: #3a1078; padding: 12px 20px; border-radius: 999px; font-size: 16px; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.pm-root .rk-toast.show { opacity: 1; }
+@media (max-height: 500px) {
+.pm-root .rk-photo { width: 120px; }
+.pm-root .rk-wrap { padding-top: 10px; }
+.pm-root .rk-h { font-size: 26px; }
+}
+@media (max-width: 420px) {
+.pm-root .rk-item { grid-template-columns: 36px 46px 1fr auto; gap: 8px; padding: 7px 9px; }
+.pm-root .rk-av { width: 46px; height: 46px; }
+.pm-root .rk-pos { width: 34px; height: 34px; font-size: 15px; }
+.pm-root .rk-pts { font-size: 18px; }
+}

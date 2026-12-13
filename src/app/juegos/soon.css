@@ -1,0 +1,13 @@
+/* "Muy pronto" pages under /juegos/<id>. */
+.soon { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px 16px; text-align: center;
+  color: #1f1d3a; background: radial-gradient(circle at -2% -40%, #b10d35 0 17vmax, #ec1340 17vmax 30vmax, transparent 30vmax),
+    radial-gradient(circle at 104% 145%, #cf0b34 0 18vmax, #ff2349 18vmax 31vmax, transparent 31vmax), linear-gradient(135deg, #f8f8fa, #f1f0f4 55%, #e6e4eb); }
+.soon-cover { width: min(260px, 64vw); border-radius: 24px; box-shadow: 0 0 0 4px #fff, 0 18px 40px rgba(90,30,120,.3); margin-bottom: 10px; }
+.soon h1 { margin: 0; font-size: 34px; color: #5f1fc2; }
+.soon p { margin: 0; font-size: 17px; max-width: 420px; }
+.soon-genre { opacity: .7; }
+.soon-tag { margin-top: 8px !important; font-size: 20px !important; color: #e3173e; font-weight: bold; }
+.soon-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+.soon-btn { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 999px; font-size: 18px; text-decoration: none; color: #fff;
+  background: linear-gradient(#ff4a5c, #d70f31); box-shadow: 0 6px 0 #a80a2a; }
+.soon-btn.ghost { color: #1f1d3a; background: #fff; box-shadow: 0 6px 0 #d8d3e4; }

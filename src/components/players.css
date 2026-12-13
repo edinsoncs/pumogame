@@ -1,0 +1,16 @@
+.playerLobby{min-height:100dvh;background:radial-gradient(ellipse at 50% 0,#884aeb,#280b55 78%);display:grid;place-items:center;padding:24px 14px 52px;font:700 16px Arial;color:#301254}
+.playerLobby form,.playerLobby article{display:grid;gap:14px;text-align:center;width:min(100%,410px);background:#fff8ee;padding:26px;border-radius:32px;box-shadow:0 8px #d5adde,0 20px 55px #13032b66}
+.playerLobby strong{font:1000 29px Arial;letter-spacing:-1px;color:#dc1138}
+.playerLobby img{width:106px;height:106px;object-fit:contain;justify-self:center}
+.playerLobby h1,.playerLobby p{margin:0;line-height:1.2}
+.playerLobby p,.playerLobby small{font-size:14px;line-height:1.45;color:#664b79}
+.playerLobby label{text-align:left;display:grid;gap:6px}
+.playerLobby input,.playerLobby select,.playerLobby button,.playerLobby a{font:inherit;border:2px solid #dbcaea;border-radius:15px;min-height:46px;background:white;color:#371653;padding:10px;width:100%;min-width:0}
+.playerLobby button,.playerLobby a{background:#6028af;color:white;cursor:pointer;border:none;text-decoration:none}
+.playerLobby form button[type=submit],.playerLobby form button:not([type]){background:#d51137;font-size:20px}
+.playerLobby [role=alert]{color:#ad1646}
+.playerLobby ol{padding:0;margin:0;text-align:left;list-style:none}
+.playerLobby li{display:flex;justify-content:space-between;gap:6px;padding:12px 6px;border-bottom:1px solid #e6d6c6;overflow-wrap:anywhere}
+.playerLobby li.mine{background:#ffe5a0}
+.playerLobby .portrait{object-fit:cover;border-radius:50%}
+.playerNotice{position:fixed;bottom:0;left:50%;transform:translateX(-50%);pointer-events:none;z-index:3000;color:white;background:#2c105a;padding:5px 12px;font:14px Arial;white-space:nowrap}

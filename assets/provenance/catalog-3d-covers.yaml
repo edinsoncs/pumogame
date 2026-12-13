@@ -1,0 +1,67 @@
+# Catalog covers for Pumo Pizzaiolo 3D: cropped screenshots of the game's own Three.js render (built in code), 2026-12-10.
+- path: public/games/pumocman/catalog/desktop/pumo_pizzaiolo.jpg
+  source: in-game render (src/games/pumo_pizzaiolo), screenshot cropped
+  license: project-owned
+  ships: true
+- path: public/games/pumocman/catalog/mobile/pumo_pizzaiolo.jpg
+  source: in-game render (src/games/pumo_pizzaiolo), screenshot cropped
+  license: project-owned
+  ships: true
+# Pumo Delivery 3D covers: cropped screenshots of its own Three.js render, 2026-12-10.
+- path: public/games/pumocman/catalog/desktop/pumo_delivery.jpg
+  source: in-game render (src/games/pumo_delivery), screenshot cropped
+  license: project-owned
+  ships: true
+- path: public/games/pumocman/catalog/mobile/pumo_delivery.jpg
+  source: in-game render (src/games/pumo_delivery), screenshot cropped
+  license: project-owned
+  ships: true
+# Pumo Pizzería Tycoon covers: cropped screenshots of its own Three.js render, 2026-12-10.
+- path: public/games/pumocman/catalog/desktop/pumo_tycoon.jpg
+  source: in-game render (src/games/pumo_tycoon), screenshot cropped
+  license: project-owned
+  ships: true
+- path: public/games/pumocman/catalog/mobile/pumo_tycoon.jpg
+  source: in-game render (src/games/pumo_tycoon), screenshot cropped
+  license: project-owned
+  ships: true
+- path: public/games/pumocman/catalog/desktop/torre_pizza.jpg
+  source: in-game render (src/games/torre_pizza), screenshot cropped, 2026-12-10
+  license: project-owned
+  ships: true
+- path: public/games/pumocman/catalog/mobile/torre_pizza.jpg
+  source: in-game render (src/games/torre_pizza), screenshot cropped, 2026-12-10
+  license: project-owned
+  ships: true
+- path: public/games/pumocman/catalog/desktop/pumo_salta.jpg
+  source: in-game render (src/games/pumo_salta), screenshot cropped, 2026-12-10
+  license: project-owned
+  ships: true
+- path: public/games/pumocman/catalog/mobile/pumo_salta.jpg
+  source: in-game render (src/games/pumo_salta), screenshot cropped, 2026-12-10
+  license: project-owned
+  ships: true
+- path: public/games/pumocman/catalog/desktop/pizza_bolos.jpg
+  source: in-game render (src/games/pizza_bolos), screenshot cropped, 2026-12-10
+  license: project-owned
+  ships: true
+- path: public/games/pumocman/catalog/mobile/pizza_bolos.jpg
+  source: in-game render (src/games/pizza_bolos), screenshot cropped, 2026-12-10
+  license: project-owned
+  ships: true
+- path: public/games/pumocman/catalog/desktop/pumo_futbol.jpg
+  source: in-game render (src/games/pumo_futbol), screenshot cropped, 2026-12-10
+  license: project-owned
+  ships: true
+- path: public/games/pumocman/catalog/mobile/pumo_futbol.jpg
+  source: in-game render (src/games/pumo_futbol), screenshot cropped, 2026-12-10
+  license: project-owned
+  ships: true
+- path: public/games/pumocman/catalog/desktop/pumo_golf.jpg
+  source: in-game render (src/games/pumo_golf), screenshot cropped, 2026-12-10
+  license: project-owned
+  ships: true
+- path: public/games/pumocman/catalog/mobile/pumo_golf.jpg
+  source: in-game render (src/games/pumo_golf), screenshot cropped, 2026-12-10
+  license: project-owned
+  ships: true

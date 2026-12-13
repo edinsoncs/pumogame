@@ -1,0 +1,19 @@
+L1	pass	evidence/play.png	red checkered floor, golden dough walls, purple chef Pumo, four veggies with own outlines (figures.png)
+L2	pass	evidence/nearest-game.txt	genre staples only; generated mazes, own characters, sounds and scared/eaten looks
+L3	pass	evidence/play.png	2D fixed top-down camera, whole maze on screen in both layouts
+F1	pass	index.html:592	buffered turn and tile-centred travel; three seeded mazes
+F2	pass	index.html:637	giant pizza sets power, veggies scared; eaten veggie returns home (tested in browser)
+F3	pass	index.html:598	direct, ahead, wanderer and shy targets; silhouettes in evidence/figures.png
+F4	not_assessed	index.html:218	sounds synthesized in code; no check can hear them
+F5	pass	index.html:632	lives, levels, best score saved (index.html:634), Peques/Normal on title
+F6	pass	index.html:117	small arrows (index.html:737) and swipe; tested in browser: up then right turned Pumo; pause and sound buttons tested
+F7	pass	index.html:62	portrait layout at 375x812 and 768x1024, landscape at 1024x768 and 1280x720, looked at in the browser
+F8	pass	index.html:835	title shows three illustrated rules; banners for level, giant pizza and lost life (evidence/title.png)
+F9	pass	evidence/intro.png	home built from the asset pack, laid out like the reference in landscape and recomposed for portrait; cast flies in and floats, button shines; first tap finishes the entrance, second enters (index.html:953)
+M1	pass	index.html:950	title parade shows Pumo and the four veggies with names; tap a mode or Enter starts
+M2	pass	index.html:548	veggies leave one by one; Pumo faster (index.html:554)
+M3	not_assessed	index.html:637	chomp pitch climbs, burp and boing in code; sound and the ~30 s timing cannot be checked
+C1	pass	index.html:548	last veggie out at 9.6 s; four target rules
+C2	pass	index.html:544	losing a life resets the streak and positions
+C3	pass	index.html:555	veggie speed rises per level, power shorter (index.html:563)
+C4	pass	index.html:528	Peques: slower veggies and 5 lives

@@ -1,0 +1,39 @@
+.pumoSport { position:fixed; inset:0; overflow:hidden; background:#271056; font: bold 16px "Trebuchet MS",Arial,PumoIcons,sans-serif; color:white; touch-action:none; user-select:none }
+.pumoSport canvas { width:100%;height:100%;display:block }
+.pumoSport button,.pumoSport a { font:inherit; border:none; background:#fff8ed;color:#341569;border-radius:20px;box-shadow:0 4px #b5a2e3;min-height:44px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-grid;place-items:center }
+.pumoSport button:active {transform:translateY(3px);box-shadow:none}
+.pumoSport header {position:absolute;inset:max(10px,env(safe-area-inset-top)) 10px auto;display:flex;align-items:center;gap:7px}
+.pumoSport header button {font-size:21px;padding:0;width:44px}
+.pumoSport header a {color:#dc123b;font-weight:1000}
+.pumoSport output {flex:1;text-align:center;background:#220e4cd9;border-radius:16px;padding:8px 3px;white-space:pre-line;font-size:clamp(12px,3vw,17px)}
+.pumoSport .prompt {position:absolute;left:50%;transform:translateX(-50%);top:20%;padding:8px 16px;background:#301450ed;border-radius:20px;text-align:center;width:max-content;max-width:95%;pointer-events:none}
+.pumoSport.water .prompt {top:14%}
+.pumoSport footer {position:absolute;bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:12px;left:50%;transform:translateX(-50%);width:min(94%,480px)}
+.pumoSport footer button {flex:1;font-size:clamp(14px,4vw,20px);min-height:52px}
+.pumoSport .veil {position:absolute;inset:0;display:grid;place-items:center;background:#200c564f;padding:16px;overflow:auto;touch-action:pan-y}
+.pumoSport [hidden]{display:none!important}
+.pumoSport article {width:min(380px,100%);background:#fff8ec;color:#321467;border:5px solid white;box-shadow:0 0 0 6px #e3173e,0 16px 42px #29084e66;border-radius:30px;text-align:center;padding:16px 20px}
+.pumoSport article img {width:75px;height:68px;object-fit:contain}
+.pumoSport h1 {margin:0;color:#6b28cd;font-size:clamp(28px,6vw,40px);line-height:1;text-shadow:0 3px #ddc6ff}
+.pumoSport h1 b {display:block;color:#df123a;font-size:.66em;letter-spacing:2px}
+.pumoSport p {line-height:1.4;margin:13px 0}
+.pumoSport article button {width:100%;margin:5px 0 8px;background:#eadcff}
+.pumoSport article .go {background:#e3173e;color:white;font-size:22px;box-shadow:0 5px #9d0b32}
+.pumoSport article .modes {display:flex;gap:8px}
+.pumoSport [aria-pressed=true] {background:#ffcf2e;box-shadow:0 4px #c28912}
+.pumoSport article a {margin-top:5px;box-shadow:none}
+@media(max-height:500px){.pumoSport article img{display:none}.pumoSport .prompt,.pumoSport.water .prompt{top:18%;font-size:13px;padding:4px 10px}.pumoSport footer button{min-height:40px}.pumoSport footer{bottom:9px}}
+.pumoSport:not(.water) .prompt { top:clamp(62px,15%,155px) }
+@media(max-height:500px){
+ .pumoSport .prompt,.pumoSport:not(.water) .prompt{top:54px;font-size:12px}
+ .pumoSport header{top:4px}
+ .pumoSport output{padding:3px}
+ .pumoSport footer{gap:6px}
+}
+.pumoSport .clubPair {display:flex;gap:10px;margin-top:12px}
+.pumoSport .clubPair label {flex:1;min-width:0;font-size:14px}
+.pumoSport .clubPair i {display:block;margin:5px auto;width:42px;height:36px;clip-path:polygon(25% 0,40% 0,50% 12%,60% 0,75% 0,100% 24%,85% 47%,76% 38%,76% 100%,24% 100%,24% 38%,15% 47%,0 24%)}
+.pumoSport select {width:100%;border:2px solid #d4c2ed;background:#fff;color:#391474;border-radius:12px;font:bold 14px Arial;min-height:44px}
+.pumoSport:not(.water) article {width:min(440px,100%)}
+.pumoSport .clubPair label:has(option[value="-1"]:checked) i {background:#532595!important;color:white;line-height:36px;font-size:21px}
+.pumoSport .clubPair label:has(option[value="-1"]:checked) i::after {content:'?'}

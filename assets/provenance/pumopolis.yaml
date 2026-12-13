@@ -1,0 +1,85 @@
+# PROTOTYPE - NOT FOR PRODUCTION
+# Where each file in assets/ came from, one entry per file (same fields as PumocMan's provenance).
+# Every image here is a copy of a WebP from prototypes/pumocman/assets/ (re-encoded from the
+# person's PNG packs on 2026-12-09; the originals are in references/pumocman-png/). Sounds are
+# synthesized at runtime (Web Audio, index.html); there is no vendor/ folder.
+- path: public/games/pumopolis/chars/purple_hero.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image; copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: true
+- path: public/games/pumopolis/chars/broccoli.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image; copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: true
+- path: public/games/pumopolis/chars/carrot.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image; copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: true
+- path: public/games/pumopolis/chars/eggplant.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image; copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: true
+- path: public/games/pumopolis/chars/cauliflower.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image; copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: true
+- path: public/games/pumopolis/art/cover.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups; copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: true
+- path: public/games/pumopolis/art/cover_wide.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups; copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: true
+- path: public/games/pumopolis/art/background.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image; copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: true
+- path: public/games/pumopolis/art/pizza_entera.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: true
+- path: public/games/pumopolis/ing/queso.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping; copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: false
+- path: public/games/pumopolis/ing/tomate.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping; copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: false
+- path: public/games/pumopolis/ing/champinon.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping; copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: false
+- path: public/games/pumopolis/ing/albahaca.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping; copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: false
+- path: public/games/pumopolis/ing/pina.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping; copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: false
+- path: public/games/pumopolis/ing/pepperoni.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping; copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: false
+- path: public/games/pumopolis/art/emblem.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image; copied from prototypes/pumocman"
+  date: 2026-12-10
+  ships: true

@@ -1,0 +1,271 @@
+# Where each file in assets/ and vendor/ came from, one entry per file. The field names are the
+# provenance record's, so the entries carry over when the game grows.
+# - path: assets/hit.wav      # relative to this game's folder
+#   origin: ai                # ai | bought | cc0 | you | outsourced | template | plugin | licensed | code | unknown
+#   tool: "what made or fetched it: the generator, or the script for code"
+#   model: "the model ID, when a model made it or an AI wrote its code"
+#   source: {vendor: "who made or sold it", product: "its name", url: "where from"}   # a download
+#   licence: {id: CC0-1.0}    # a download: the SPDX id where one exists
+#   date: 2026-01-31
+#   ships: true               # false for a file only the build uses
+#   placeholder: true         # until it is replaced; leave the line out otherwise
+#
+# Sounds and music are synthesized at runtime (Web Audio, index.html). The images below came as PNG
+# in the person's packs; on 2026-12-09 they were re-encoded to WebP (ingredients to 160 px, pizza
+# and slice to 256 px) through the browser's encoder to make the game lighter. The PNG originals
+# are kept, unchanged, in references/pumocman-png/ at the project root.
+- path: assets/home/background.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/home/broccoli.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/home/carrot.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/home/cauliflower.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/home/eggplant.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/home/emblem.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/home/pizza_slice_bottom_left.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/home/pizza_slice_center.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/home/pizza_slice_left.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/home/pizza_slice_right.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/home/pizza_slice_small.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/home/pizza_whole_bottom.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/home/pizza_whole_top.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/home/play_button.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/home/purple_hero.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/home/wordmark.webp
+  origin: you
+  tool: "from the PUMO GAMES asset pack the person sent (PUMO_GAMES_Assets zip); sprites cut from a rendered image"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/banners/pumoman_desktop.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/banners/pumoman_mobile.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/desktop/chef_pumo.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/desktop/pizza_rush.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/desktop/pumo_kart.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/desktop/pumoman.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/desktop/pumopolis.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/desktop/slice_defender.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/desktop/veggie_vs_pizza.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/mobile/chef_pumo.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/mobile/pizza_rush.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/mobile/pumo_kart.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/mobile/pumoman.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/mobile/pumopolis.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/mobile/slice_defender.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/catalog/mobile/veggie_vs_pizza.webp
+  origin: you
+  tool: "from the PUMO GAMES catalog asset pack the person sent (PUMO_GAMES_Catalog_Assets zip); raster crops of their mockups"
+  date: 2026-12-09
+  ships: true
+- path: assets/pumocman/background.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack the person sent (PUMOCMAN_Assets zip)"
+  date: 2026-12-09
+  ships: true
+- path: assets/pumocman/pizza_entera.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack the person sent (PUMOCMAN_Assets zip)"
+  date: 2026-12-09
+  ships: true
+- path: assets/pumocman/porcion.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack the person sent (PUMOCMAN_Assets zip)"
+  date: 2026-12-09
+  ships: true
+- path: assets/pumocman/ingredients/aceituna_negra.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false
+- path: assets/pumocman/ingredients/albahaca.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false
+- path: assets/pumocman/ingredients/atun.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false
+- path: assets/pumocman/ingredients/bacon.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false
+- path: assets/pumocman/ingredients/cebolla.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false
+- path: assets/pumocman/ingredients/champinon.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false
+- path: assets/pumocman/ingredients/chile.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false
+- path: assets/pumocman/ingredients/huevo.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false
+- path: assets/pumocman/ingredients/jamon.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false
+- path: assets/pumocman/ingredients/pepperoni.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false
+- path: assets/pumocman/ingredients/pimiento_rojo.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false
+- path: assets/pumocman/ingredients/pimiento_verde.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false
+- path: assets/pumocman/ingredients/pina.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false
+- path: assets/pumocman/ingredients/queso.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false
+- path: assets/pumocman/ingredients/roquefort.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false
+- path: assets/pumocman/ingredients/tomate.webp
+  origin: you
+  tool: "from the PUMOCMAN asset pack (PUMOCMAN_Assets zip); icons cut from a mockup whose reference sheet is marked 'designed by freepik.com' (Flat pizza ingredients). License not checked: Freepik needs attribution or a paid licence before shipping"
+  date: 2026-12-09
+  ships: false

@@ -1,0 +1,119 @@
+/* Shared base for every route. Each game scopes its own styles under its root class. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; background: #1b0848; color: #fff;
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", Verdana, sans-serif; }
+body.game-on { overflow: hidden; height: 100%; overscroll-behavior: none; }
+a { color: inherit; }
+.pp-root, .pm-root { position: fixed; inset: 0; }
+
+/* Keep the maker's mark inside the pause control's existing footprint. */
+body.game-on button[data-a="pause"] { position: relative; }
+body.game-on button[data-a="pause"]::after {
+  content: "PUMO";
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: linear-gradient(#ed2346, #ac0725);
+  color: #fff;
+  font: 900 9px/1.1 Arial, sans-serif;
+  box-shadow: 0 1px 2px #27070966;
+}
+
+/* Local icon subset shared by game controls and canvas textures. */
+@font-face {
+  font-family: PumoIcons;
+  src: url('/icons/pumo-icons.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: block;
+  unicode-range: U+E600-E6FF;
+}
+
+/* Shared game viewport, including tablets paired with a mouse. */
+body.game-on [data-game-host] {
+  --edge-l:max(12px,env(safe-area-inset-left));
+  --edge-r:max(12px,env(safe-area-inset-right));
+  --edge-b:max(16px,env(safe-area-inset-bottom));
+  --edge-t:max(8px,env(safe-area-inset-top));
+  height:100dvh;
+}
+:where(body.game-on [data-game-host][data-touch]) :where(button,select,a){touch-action:manipulation}
+body.game-on [data-touch] :is(.hud,.hrow):not(.inset) {
+  padding-left:max(8px,env(safe-area-inset-left));
+  padding-right:max(8px,env(safe-area-inset-right));
+}
+body.game-on [data-touch] :is(button[data-a="pause"],button[data-a="mute"]){
+  min-width:40px;min-height:40px;flex-shrink:0
+}
+body.game-on .pumoClub[data-touch]:not(.seated) main{
+  padding-inline:var(--edge-l) var(--edge-r);padding-block:var(--edge-t) var(--edge-b)
+}
+body.game-on .seated[data-touch] header,body.game-on .pumoSport[data-touch] header{
+  left:var(--edge-l);right:var(--edge-r);width:auto;top:var(--edge-t);padding:0
+}
+body.game-on .pumoSport[data-touch] footer{
+  width:min(480px,calc(100% - var(--edge-l) - var(--edge-r)));gap:7px;bottom:var(--edge-b)
+}
+body.game-on .pumoSport[data-touch] footer button{padding-inline:3px;min-width:0}
+body.game-on .pumoSport[data-touch] .veil{align-items:safe center;padding-block:calc(var(--edge-t) + 10px) var(--edge-b)}
+body.game-on .pk-root[data-touch] .ctl{
+  justify-content:space-between;padding-inline:var(--edge-l) var(--edge-r);bottom:0
+}
+body.game-on .pk-root[data-touch] .steer{display:flex}
+body.game-on .pk-root[data-touch] .pad.brake{display:block}
+body.game-on .pk-root[data-touch] :is(.steer,.acts){gap:clamp(5px,2vw,12px)}
+body.game-on .pk-root[data-touch] :is(.pad,.item){width:clamp(58px,20vw,82px);height:clamp(58px,20vw,82px)}
+body.game-on .pk-root[data-touch] .item .ic{height:clamp(36px,12vw,50px)}
+body.game-on .pd-root[data-touch] .pad{display:block}
+body.game-on .pd-root[data-touch] .spd{bottom:calc(var(--edge-b) + 94px)}
+body.game-on .pd-root[data-touch] .pb.left{left:var(--edge-l)}
+body.game-on .pd-root[data-touch] .pb.right{left:calc(var(--edge-l) + min(23vw,88px))}
+body.game-on .pd-root[data-touch] .pb.gas{right:var(--edge-r)}
+body.game-on .pd-root[data-touch] .pb.brake{right:calc(var(--edge-r) + min(25vw,96px))}
+body.game-on .pd-root[data-touch] .pb.horn{right:calc(var(--edge-r) + 16px)}
+body.game-on .pf-root[data-touch] .stick:not(.on){display:block;opacity:.8}
+body.game-on .pf-root[data-touch] .abtn kbd{display:none}
+body.game-on .vp3-root[data-touch] .vp3-joy{
+  left:calc(var(--edge-l) + 68px);top:calc(100% - var(--edge-b) - 70px);pointer-events:none
+}
+body.game-on .pm3-root[data-touch] .turbo{right:var(--edge-r)}
+.pr-root .rushArrows,.tp-root .releasePiece{display:none}
+body.game-on .pr-root[data-touch] .rushArrows{
+  position:fixed;display:flex;justify-content:space-between;pointer-events:none;
+  left:var(--edge-l);right:var(--edge-r);bottom:var(--edge-b)
+}
+body.game-on .pr-root[data-touch] .rushArrows button,body.game-on .tp-root[data-touch] .releasePiece{
+  display:grid;place-items:center;pointer-events:auto;color:white;background:#2c105dde;
+  border:3px solid #fff9;border-radius:22px;box-shadow:0 4px #16093899;
+  font:bold 17px Arial;min-width:clamp(56px,17vw,80px);height:clamp(56px,17vw,80px)
+}
+body.game-on .tp-root[data-touch] .releasePiece{
+  position:absolute;right:var(--edge-r);bottom:var(--edge-b);padding-inline:22px;height:52px;background:#d71139
+}
+body.game-on .tp-root[data-touch] .taphint{display:none}
+@media(max-width:385px){
+  body.game-on .pd-root[data-touch] .pb:not(.horn){width:20vw;height:20vw}
+  body.game-on .pf-root[data-touch] .btns{transform:scale(.82);transform-origin:bottom right}
+  body.game-on .ps-root[data-touch] .jbase{left:12px;width:104px;height:104px}
+  body.game-on .pm3-root[data-touch] .dpad{left:var(--edge-l);transform:none}
+  body.game-on .pumoSport[data-touch] header a{padding-inline:8px;font-size:14px}
+}
+@media(orientation:landscape){
+  body.game-on .pm3-root[data-touch] .dpad{left:var(--edge-l)}
+}
+@media(max-width:380px){
+  body.game-on .sd3-root[data-touch] .hud{gap:3px}
+  body.game-on .sd3-root[data-touch] .hud .pill{font-size:15px;gap:3px;padding-inline:5px}
+  body.game-on .sd3-root[data-touch] .hud .pill :is(img,.coin){width:21px;height:21px}
+}
+body.game-on .seated[data-touch] p{bottom:var(--edge-b)}
+@media(max-width:540px) and (orientation:portrait){
+  body.game-on .seated[data-touch] output{top:calc(var(--edge-t) + 52px)}
+  body.game-on .pumoSport[data-touch] .prompt{top:max(14%,calc(var(--edge-t) + 58px))}
+}
+@media(min-width:541px) and (min-height:521px){
+  body.game-on .seated[data-touch] output{bottom:var(--edge-b)}
+}

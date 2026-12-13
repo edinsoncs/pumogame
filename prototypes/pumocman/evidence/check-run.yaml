@@ -1,0 +1,110 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/158.0.0.0"
+time: "2026-12-09 21:00:11"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Look: 2D plano y colorido, vista cenital de una pizzería: suelo a cuadros rojo y crema, paredes de masa dorada con borde tostado; Pumo es un chef morado redondito con gorro blanco y bigote; cada verdura (brócoli, zanahoria, berenjena, coliflor) tiene su propia silueta, ojos enojados y patitas. Ninguna figura es emoji ni círculo liso. *(guessed)*"
+  - id: L2
+    result: pass
+    evidence: "evidence/nearest-game.txt"
+    item: "References: el género maze-chase en general (porciones a recoger, potenciador que invierte la persecución, vidas). Laberintos, personajes, sonidos y música propios. *(guessed)*"
+  - id: L3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "View: 2D · Camera: cenital fija, laberinto completo en pantalla. *(guessed)*"
+  - id: F1
+    result: pass
+    evidence: "index.html:526"
+    item: "Pumo con giro guardado y movimiento por casillas en 3 laberintos originales"
+  - id: F2
+    result: pass
+    evidence: "index.html:571"
+    item: "Porciones de pizza y pizzas gigantes que invierten la persecución"
+  - id: F3
+    result: pass
+    evidence: "index.html:532"
+    item: "Cuatro verduras con siluetas y comportamientos distintos"
+  - id: F4
+    result: not_run
+    mark: not assessed
+    why: "chomp, burp, boing, raspberry, giggles and music are synthesized in code; no check can hear them"
+    evidence: "index.html:163"
+    item: "Sonidos graciosos sintetizados y musiquita propia"
+  - id: F5
+    result: pass
+    evidence: "index.html:566"
+    item: "Vidas, niveles, récord guardado y dificultad Peques/Normal"
+  - id: F6
+    result: pass
+    evidence: "index.html:95"
+    item: "Controles táctiles por deslizamiento"
+  - id: M1
+    result: pass
+    evidence: "index.html:734"
+    item: "*(guessed)* El título muestra a Pumo y las cuatro verduras con sus nombres; Enter (o tocar) empieza."
+  - id: M2
+    result: pass
+    evidence: "index.html:482"
+    item: "Pumo arranca en el primer laberinto, más rápido que las verduras; las verduras salen de la cocina de a una cada pocos segundos."
+  - id: M3
+    result: not_run
+    mark: not assessed
+    why: "chomp pitch climbs with combo and burp and boing play in code; the timing around 30 s depends on the player and sound cannot be checked"
+    evidence: "index.html:571"
+    item: "Cada porción suena \"ñam\" con tono que sube; a los ~30 s el jugador come una pizza gigante, suena un eructo, las verduras se ponen pálidas y tiemblan, y Pumo se las come con un \"boing\" y puntos dobles."
+  - id: C1
+    result: pass
+    evidence: "index.html:482"
+    item: "*(guessed)* Desde el segundo 10 las cuatro verduras están fuera y cada una persigue distinto (directa, emboscada adelante, errante, tímida)."
+  - id: C2
+    result: pass
+    evidence: "index.html:478"
+    item: "Perder una vida cuesta las porciones de racha y devuelve a todos al inicio."
+  - id: C3
+    result: pass
+    evidence: "index.html:489"
+    item: "Cada nivel (3 laberintos distintos, luego se repiten más rápido) sube la velocidad de las verduras y acorta la pizza gigante."
+  - id: C4
+    result: pass
+    evidence: "index.html:465"
+    item: "Modo Peques: verduras más lentas y 5 vidas."
+measures:
+  - id: step-time
+    value: 2.900
+    unit: ms
+    by: browser
+    detail: "mean 0.016 ms, slowest 2.900 ms, 400 steps"
+not_assessed:
+  - what: "keep"
+    why: "the brief has no Keep section"
