@@ -1,5 +1,5 @@
-.playerLobby{min-height:100dvh;background:radial-gradient(ellipse at 50% 0,#884aeb,#280b55 78%);display:grid;place-items:center;padding:24px 14px 52px;font:700 16px Arial;color:#301254}
-.playerLobby form,.playerLobby article{display:grid;gap:14px;text-align:center;width:min(100%,410px);background:#fff8ee;padding:26px;border-radius:32px;box-shadow:0 8px #d5adde,0 20px 55px #13032b66}
+.playerLobby{min-height:100dvh;background:#fff;display:grid;place-items:center;padding:24px 14px 52px;font:700 16px Arial;color:#301254}
+.playerLobby form,.playerLobby article{display:grid;gap:14px;text-align:center;width:min(100%,410px);background:#fff8ee;padding:26px;border-radius:32px;border:1px solid #efe2d0;box-shadow:0 8px 0 #eadcf3,0 20px 45px #28104a26}
 .playerLobby strong{font:1000 29px Arial;letter-spacing:-1px;color:#dc1138}
 .playerLobby img{width:106px;height:106px;object-fit:contain;justify-self:center}
 .playerLobby h1,.playerLobby p{margin:0;line-height:1.2}
