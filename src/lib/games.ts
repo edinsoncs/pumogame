@@ -44,24 +44,24 @@ export type IconName = keyof typeof ICON;
 
 /** The catalog, in the order of the PUMO GAMES pack. */
 export const GAMES: Game[] = [
-  { id: 'pumocman', title: 'PumocMan', genre: 'Arcade / Laberinto', icon: 'pad', tags: ['arcade'], btn: 'Jugar ahora', kind: 'play', ready: true, blurb: 'Come pizza por el laberinto y esquiva a las verduras.' },
-  { id: 'pumopolis', title: 'PumoPolis', genre: 'Tablero / Estrategia', icon: 'rook', tags: ['strategy'], btn: 'Jugar ahora', kind: 'play', ready: true, blurb: 'Compra pizzerías, construye casitas y pon el símbolo PUMO.' },
-  { id: 'slice_defender', title: 'Slice Defender', genre: 'Defensa / Acción', icon: 'rook', tags: ['action', 'strategy'], btn: 'Jugar ahora', kind: 'play', ready: true, blurb: 'Defiende la pizzería de las verduras.' },
-  { id: 'pumo_pizzaiolo', title: 'Pumo Pizzaiolo 3D', genre: 'Cocina 3D / Simulación', icon: 'puzzle', tags: ['puzzle'], btn: 'Jugar ahora', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Amasa, hornea en leña y sirve la pizza perfecta en 3D.' },
-  { id: 'pumo_delivery', title: 'Pumo Delivery 3D', genre: 'Reparto 3D / Conducción', icon: 'flag', tags: ['racing'], btn: 'Jugar ahora', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Reparte pizzas calientes en moto por la ciudad en 3D.' },
-  { id: 'pumo_tycoon', title: 'Pumo Pizzería Tycoon', genre: 'Gestión / Estrategia', icon: 'rook', tags: ['strategy'], btn: 'Jugar ahora', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Dirige tu pizzería PUMO y conviértela en una cadena.' },
-  { id: 'torre_pizza', title: 'Torre de Pizza', genre: 'Física / Habilidad', icon: 'puzzle', tags: ['puzzle'], btn: 'Jugar ahora', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Apila ingredientes y construye la torre más alta.' },
-  { id: 'pumo_salta', title: 'Pumo Salta', genre: 'Plataformas 3D', icon: 'pad', tags: ['arcade', 'action'], btn: 'Jugar ahora', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Salta por islas de pizza y junta los emblemas PUMO.' },
-  { id: 'pizza_bolos', title: 'Pizza Bolos', genre: 'Deporte / Puntería', icon: 'pad', tags: ['arcade'], btn: 'Jugar ahora', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Lanza la bola de masa y tumba a las verduras.' },
-  { id: 'pumo_penaltis', title: 'PUMO Penaltis', genre: 'Deporte / Arcade', icon: 'flag', tags: ['action', 'arcade'], btn: 'Jugar ahora', kind: 'play', ready: true, blurb: 'Chuta y defiende la portería en una tanda de cinco rondas.' },
-  { id: 'pumo_parque_acuatico', title: 'PUMO Parque Acuático', genre: 'Deporte / Arcade', icon: 'flag', tags: ['racing', 'arcade'], btn: 'Jugar ahora', kind: 'play', ready: true, blurb: 'Corre por el tobogán, recoge estrellas y gana a Brócoli.' },
-  { id: 'pumo_futbol', title: 'Pumo Fútbol', genre: 'Deporte / Acción', icon: 'swords', tags: ['action'], btn: 'Jugar ahora', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Fútbol 3 contra 3: Pumo y sus amigos contra las verduras.' },
-  { id: 'pumo_golf', title: 'Pumo Golf', genre: 'Deporte / Puzzle', icon: 'flag', tags: ['puzzle'], btn: 'Jugar ahora', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Minigolf de 18 hoyos por Ciudad Pizza.' },
+  { id: 'pumocman', title: 'PumocMan', genre: 'Arcade / Laberinto', icon: 'pad', tags: ['arcade'], btn: 'Jugar', kind: 'play', ready: true, blurb: 'Come pizza por el laberinto y esquiva a las verduras.' },
+  { id: 'pumopolis', title: 'PumoPolis', genre: 'Tablero / Estrategia', icon: 'rook', tags: ['strategy'], btn: 'Jugar', kind: 'play', ready: true, blurb: 'Compra pizzerías, construye casitas y pon el símbolo PUMO.' },
+  { id: 'slice_defender', title: 'Slice Defender', genre: 'Defensa / Acción', icon: 'rook', tags: ['action', 'strategy'], btn: 'Jugar', kind: 'play', ready: true, blurb: 'Defiende la pizzería de las verduras.' },
+  { id: 'pumo_pizzaiolo', title: 'Pumo Pizzaiolo 3D', genre: 'Cocina 3D / Simulación', icon: 'puzzle', tags: ['puzzle'], btn: 'Jugar', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Amasa, hornea en leña y sirve la pizza perfecta en 3D.' },
+  { id: 'pumo_delivery', title: 'Pumo Delivery 3D', genre: 'Reparto 3D / Conducción', icon: 'flag', tags: ['racing'], btn: 'Jugar', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Reparte pizzas calientes en moto por la ciudad en 3D.' },
+  { id: 'pumo_tycoon', title: 'Pumo Pizzería Tycoon', genre: 'Gestión / Estrategia', icon: 'rook', tags: ['strategy'], btn: 'Jugar', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Dirige tu pizzería PUMO y conviértela en una cadena.' },
+  { id: 'torre_pizza', title: 'Torre de Pizza', genre: 'Física / Habilidad', icon: 'puzzle', tags: ['puzzle'], btn: 'Jugar', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Apila ingredientes y construye la torre más alta.' },
+  { id: 'pumo_salta', title: 'Pumo Salta', genre: 'Plataformas 3D', icon: 'pad', tags: ['arcade', 'action'], btn: 'Jugar', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Salta por islas de pizza y junta los emblemas PUMO.' },
+  { id: 'pizza_bolos', title: 'Pizza Bolos', genre: 'Deporte / Puntería', icon: 'pad', tags: ['arcade'], btn: 'Jugar', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Lanza la bola de masa y tumba a las verduras.' },
+  { id: 'pumo_penaltis', title: 'PUMO Penaltis', genre: 'Deporte / Arcade', icon: 'flag', tags: ['action', 'arcade'], btn: 'Jugar', kind: 'play', ready: true, blurb: 'Chuta y defiende la portería en una tanda de cinco rondas.' },
+  { id: 'pumo_parque_acuatico', title: 'PUMO Parque Acuático', genre: 'Deporte / Arcade', icon: 'flag', tags: ['racing', 'arcade'], btn: 'Jugar', kind: 'play', ready: true, blurb: 'Corre por el tobogán, recoge estrellas y gana a Brócoli.' },
+  { id: 'pumo_futbol', title: 'Pumo Fútbol', genre: 'Deporte / Acción', icon: 'swords', tags: ['action'], btn: 'Jugar', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Fútbol 3 contra 3: Pumo y sus amigos contra las verduras.' },
+  { id: 'pumo_golf', title: 'Pumo Golf', genre: 'Deporte / Puzzle', icon: 'flag', tags: ['puzzle'], btn: 'Jugar', kind: 'play', ready: true, coverExt: 'jpg', blurb: 'Minigolf de 18 hoyos por Ciudad Pizza.' },
   ...collection.map<Game>(([key,title,genre,tag,blurb])=>({
     id:'pumo_'+key,title:'PUMO '+title,genre,tags:[tag],blurb,
-    icon:tag==='strategy'?'rook':tag==='arcade'?'pad':'puzzle',kind:'play',btn:'Jugar ahora',ready:true,club:true
+    icon:tag==='strategy'?'rook':tag==='arcade'?'pad':'puzzle',kind:'play',btn:'Jugar',ready:true,club:true
   })),
-  { id: 'veggie_vs_pizza', title: 'Veggie vs Pizza', genre: 'Batalla / Acción', icon: 'swords', tags: ['action'], btn: 'Jugar ahora', kind: 'play', ready: true, wide: true, blurb: 'La gran batalla entre verduras y pizzas.' },
+  { id: 'veggie_vs_pizza', title: 'Veggie vs Pizza', genre: 'Batalla / Acción', icon: 'swords', tags: ['action'], btn: 'Jugar', kind: 'play', ready: true, wide: true, blurb: 'La gran batalla entre verduras y pizzas.' },
 ];
 
 /** Catalog filter chips: [tag, label, icon]. */

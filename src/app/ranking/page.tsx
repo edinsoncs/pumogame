@@ -3,13 +3,21 @@ import {useState,useEffect} from 'react';
 import Link from 'next/link';
 import {api,usePlayer} from '@/components/Players';
 import {games,units,lower,type Entry} from '@/lib/scores';
+import {ICON,cover,gameHref,type IconName} from '@/lib/games';
 import './ranking.css';
+
+function Icon({name}:{name:IconName}){
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={ICON[name]}/></svg>
+}
+const views=[['Podio','trophy'],['General','grid'],['Top 5','star'],['Perfil','user']] as const;
+
 
 const initial=(n:string)=>(n.trim()[0]||'?').toUpperCase();
 
 /** Leaderboards expose aliases and scores only. Photos stay on the owner's profile. */
 export default function RankingPage(){
   const {session,change,refresh}=usePlayer();
+  const [view,choose]=useState(0);
   const [game,pick]=useState('pumocman'),[boards,set]=useState<Record<string,Entry[]>|null>(null);
   const [error,fail]=useState(''),[busy,wait]=useState(false),[updated,stamp]=useState(0);
   const ready=!!session?.player;
@@ -24,7 +32,10 @@ export default function RankingPage(){
     return ()=>{live=false;clearInterval(timer);window.removeEventListener('focus',load);window.removeEventListener('online',load);window.removeEventListener('pumo-result',later)}
   },[ready]);
   const rows=boards?.[game]??[];
-  const names=boards?[...new Set(Object.values(boards).flat().map(r=>r.name))].sort():[];
+  const players=boards?[...new Map(Object.values(boards).flat().map(r=>[r.playerId,r])).values()].sort((a,b)=>a.name.localeCompare(b.name)):[];
+  const place=rows.findIndex(r=>r.mine);
+  const position=games.findIndex(g=>g.id===game);
+  const cycle=(step:number)=>pick(games[(position+games.length+step)%games.length].id);
   const me=session?.player;
   if(!me)return null;
   async function photo(file?:File){
@@ -46,33 +57,40 @@ export default function RankingPage(){
   const slot=(i:number)=>{
     const r=rows[i];
     return <div key={i} className={`rkStep p${i+1}${r?'':' empty'}`}>
-      <div className="rkAvatar" aria-hidden="true">{r?initial(r.name):'?'}</div>
+      <div className="rkAvatar" aria-hidden="true">
+        {i===0&&<svg className="rkCrown" viewBox="0 0 48 32"><path fill="#ffce39" stroke="#fff195" strokeWidth="2" d="M3 6l12 9L24 2l9 13 12-9-5 23H8Z"/></svg>}
+        {r?initial(r.name):<img src={'/games/pumocman/home/'+['purple_hero','broccoli','carrot'][i]+'.webp'} alt=""/>}</div>
       <span className="rkName">{r?r.name:'Libre'}{r?.mine&&<span className="rkYou">TÚ</span>}</span>
-      <span className="rkScore">{r?r.score:'–'}<small>{unit}</small></span>
+      <span className="rkScore">{r?<>{r.score}<small>{unit}</small></>:'–'}</span>
       <div className="rkBlock" aria-label={`Puesto ${i+1}`}>{i+1}</div>
     </div>
   };
   const rest=rows.slice(3);
   return <main className="rk"><div className="rkWrap">
     <div className="rkTop">
-      <Link className="rkBack" href="/juegos">&larr; Juegos</Link>
-      <span className="rkLive" role="status"><i/>{updated?'En vivo · '+new Date(updated).toLocaleTimeString():'Conectando…'}</span>
+      <Link className="rkBack" href="/juegos"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3 5 10l7 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/></svg>Juegos</Link>
+      <img className="rkLogo" src="/games/pumocman/home/wordmark.webp" alt="PUMO Games"/>
+      <button className="rkAccount" onClick={()=>choose(3)} aria-label="Mi perfil"><img src={me.photo||'/games/pumocman/home/purple_hero.webp'} alt=""/><span>{me.name}</span></button>
     </div>
     <header className="rkHead">
-      <small>PUMO GAMES</small>
       <h1>Ranking</h1>
-      <p>Compite por el primer puesto en cada juego</p>
+      <span className="rkLive" role="status"><i/>{error?'Sin conexión':updated?'Actualizado '+new Date(updated).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):'Conectando…'}</span>
     </header>
+    <nav className="rkNav" aria-label="Ranking">{views.map(([label,icon],i)=><button key={label} aria-pressed={view===i} onClick={()=>choose(i)}><Icon name={icon}/>{label}</button>)}</nav>
     {error&&<p className="rkAlert" role="alert">{error}</p>}
-    {!boards&&!error&&<p className="rkLoad">Cargando clasificación…</p>}
-    {boards&&<>
-      <div className="rkTabs" role="group" aria-label="Elegir juego">
-        {games.map(g=><button key={g.id} type="button" className="rkTab" aria-pressed={g.id===game} onClick={()=>pick(g.id)}>{g.title}</button>)}
+    {!boards&&!error&&view!==3&&<p className="rkLoad">Cargando clasificación…</p>}
+    {boards&&view===0&&<section className="rkSection rkArena" aria-label={`Clasificación de ${title}`}>
+      <div className="rkPicker">
+        <button aria-label="Juego anterior" onClick={()=>cycle(-1)}>‹</button>
+        <label><img src={cover(game,'desktop')} alt=""/><b>{title}</b><span aria-hidden="true">⌄</span>
+        <select aria-label="Elegir juego" value={game} onChange={e=>pick(e.target.value)}>{games.map(g=><option key={g.id} value={g.id}>{g.title}</option>)}</select></label>
+        <button aria-label="Juego siguiente" onClick={()=>cycle(1)}>›</button>
       </div>
-      <section className="rkSection" aria-label={`Clasificación de ${title}`}>
-        <p className="rkRule">Mejor resultado por jugador · {lower(game)?'Menos es mejor':'Más es mejor'}</p>
-        {rows.length?<>
-          <div className="rkPodium">{[1,0,2].map(slot)}</div>
+      <p className="rkRule">{rows.length?'Mejor resultado por jugador · '+(lower(game)?'Menos es mejor':'Más es mejor'):'¡Consigue el primer puesto en este juego!'}</p>
+      <div className="rkPodium" key={game}>{[1,0,2].map(slot)}</div>
+      <div className="rkPersonal"><div><small>Tu posición</small><b>{place>=0?`#${place+1} · ${rows[place].score} ${unit}`:'Sin puesto en el top 50'}</b></div>
+        <Link href={gameHref(game)}><Icon name="play"/>Jugar</Link>
+      </div>
           {rest.length>0&&<ol className="rkList" start={4}>
             {rest.map((r,i)=><li key={i} className={`rkRow${r.mine?' mine':''}`}>
               <span className="rkPos">{i+4}</span>
@@ -80,24 +98,22 @@ export default function RankingPage(){
               <span className="rkVal">{r.score} <small>{unit}</small></span>
             </li>)}
           </ol>}
-        </>:<p className="rkEmpty">Nadie ha jugado {title} todavía. ¡Sé el primero en el podio!</p>}
-      </section>
-      <section className="rkSection">
+      </section>}
+      {boards&&view===1&&<section className="rkSection">
         <h2>Tabla general</h2>
         <div className="rkScroll"><table className="rkTable"><thead><tr><th scope="col">Jugador</th>{games.map(g=><th scope="col" key={g.id}>{g.title}</th>)}</tr></thead>
-          <tbody>{names.length?names.map(n=><tr key={n} className={n===me.name?'mine':''}><td>{n}</td>{games.map(g=>{const r=boards[g.id]?.find(x=>x.name===n);return <td key={g.id}>{r?r.score:'–'}</td>})}</tr>):<tr><td colSpan={games.length+1}>¡Juega la primera partida!</td></tr>}</tbody></table></div>
-      </section>
-      <section className="rkSection">
+          <tbody>{players.length?players.map(n=><tr key={n.playerId} className={n.mine?'mine':''}><td>{n.name}</td>{games.map(g=>{const r=boards[g.id]?.find(x=>x.playerId===n.playerId);return <td key={g.id}>{r?r.score:'–'}</td>})}</tr>):<tr><td colSpan={games.length+1}>¡Juega la primera partida!</td></tr>}</tbody></table></div>
+      </section>}
+      {boards&&view===2&&<section className="rkSection">
         <h2>Top por juego</h2>
         <div className="rkCards">
           {games.map(g=>{const list=boards[g.id]||[];return <article key={g.id} className="rkCard">
-            <h3>{g.title}</h3>
+            <button className="rkJump" onClick={()=>{pick(g.id);choose(0);window.scrollTo(0,0)}}><img src={cover(g.id,'desktop')} alt=""/>{g.title}<span>›</span></button>
             {list.length?<ol className="rkMini">{list.slice(0,5).map((r,i)=><li key={i} className={r.mine?'mine':''}><b>{i+1}</b><span>{r.name}</span><em>{r.score} {units[g.id]||'pts'}</em></li>)}</ol>:<p className="rkNote">Sin partidas todavía</p>}
           </article>})}
         </div>
-      </section>
-    </>}
-    <section className="rkMe" aria-label="Mi perfil">
+      </section>}
+    {view===3&&<section className="rkMe" aria-label="Mi perfil">
       <img src={me.photo||'/games/pumocman/home/purple_hero.webp'} alt="Tu perfil"/>
       <b>{me.name}</b>
       <small>Jugador actual</small>
@@ -109,6 +125,6 @@ export default function RankingPage(){
       </details>
       <div className="rkActions"><button className="rkBtn" onClick={change}>Cambiar jugador</button></div>
       <p className="rkNote" style={{gridColumn:'1/-1'}}>Al cambiar de jugador se pierde el acceso a este perfil anónimo.</p>
-    </section>
+    </section>}
   </div></main>
 }

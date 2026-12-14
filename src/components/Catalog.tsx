@@ -94,13 +94,13 @@ export default function Catalog() {
 
         <div className="c-grid">
           {shown.map((g, i) => (
-            <article key={g.id} className={'c-card' + (g.ready ? ' star' : '') + (g.wide ? ' wide' : '')} style={{ animationDelay: `${0.08 + i * 0.06}s` }}>
+            <article key={g.id} className={'c-card' + (g.ready ? ' star' : '') + (g.wide ? ' wide' : '')} style={{ animationDelay: `${0.04 + Math.min(i, 7) * 0.035}s` }}>
               <img src={cover(g.id, narrow ? 'mobile' : 'desktop')} alt={g.title} />
               {g.ready ? null : <span className="c-soon">PRONTO</span>}
               <div className="c-info">
                 <h3>{g.title}</h3>
                 <div className="c-genre"><Icon name={g.icon} /><span>{g.genre}</span></div>
-                <button className="c-btn" onClick={() => go(g.id)}><Icon name={g.ready ? 'play' : g.kind} />{g.ready ? 'Jugar ahora' : g.btn}</button>
+                <button className="c-btn" aria-label={g.ready ? `Jugar a ${g.title}` : g.btn} onClick={() => go(g.id)}><Icon name={g.ready ? 'play' : g.kind} />{g.ready ? 'Jugar' : g.btn}</button>
               </div>
             </article>
           ))}

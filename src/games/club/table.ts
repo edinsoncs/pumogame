@@ -1,8 +1,10 @@
+import {drawTile} from './tileArt';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 /** Eye-level pizzeria scene. The native controls follow the projected card faces. */
-export function createTable(root:HTMLElement){
+export function createTable(root:HTMLElement,game='parejas'){
+  const arcade=game!=='parejas';
   const renderer=new T.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(1.7,devicePixelRatio));
   renderer.shadowMap.enabled=true;
@@ -165,9 +167,15 @@ export function createTable(root:HTMLElement){
   const enamel=new T.MeshStandardMaterial({map:back,roughness:.48});
   const face=new RoundedBoxGeometry(1,1,.018,3,.009);
   const frame=new RoundedBoxGeometry(1.09,.098,1.09,3,.048);
-  const tiles=Array.from({length:12},()=>{
+  const tiles=Array.from({length:arcade?25:12},()=>{
     const group=new T.Group();scene.add(group);
     const rim=add(group,frame,gold,0,0,0);rim.castShadow=true;
+    if(arcade){
+      const texture=paint(320,320,()=>{});
+      const surface=new T.MeshStandardMaterial({map:texture});
+      add(group,face,surface,0,.05,0).rotation.x=-pi/2;
+      return {group,print:surface,front:surface,angle:0,key:''}
+    }
     add(group,face,enamel,0,.05,0).rotation.x=-pi/2;
     const front=new T.MeshStandardMaterial({color:'#fff5da'});
     add(group,face,front,0,-.05,0).rotation.x=pi/2;
@@ -189,6 +197,23 @@ export function createTable(root:HTMLElement){
     const dt=Math.min(.05,(now-last)/1000);last=now;
     tiles.forEach((tile,i)=>{
       const b=cells[i];if(!b)return;
+      if(arcade){
+        const img=b.querySelector('img');
+        const key=[b.className,b.textContent,img?.src,img?.naturalWidth].join('|');
+        if(key!==tile.key){
+          const texture=tile.print.map!;
+          drawTile((texture.image as HTMLCanvasElement).getContext('2d')!,b,game);
+          texture.needsUpdate=true;tile.key=key
+        }
+        const active=b.classList.contains('lit');
+        const hover=b.matches(':focus-visible,:hover')&&!b.disabled;
+        const lift=active?.18:hover?.055:0;
+        tile.angle+=(lift-tile.angle)*(reduce.matches?1:Math.min(1,dt*17));
+        tile.group.position.y=(.065+tile.angle)*tile.group.scale.y;
+        tile.front.emissive.set(active?'#658e12':hover?'#413016':b.classList.contains('hot')?'#601800':'#000000');
+        if(Math.abs(lift-tile.angle)>.002)invalidate();
+        return
+      }
       const goal=b.classList.contains('open')?1:0;
       const delta=goal-tile.angle;
       tile.angle+=reduce.matches?delta:Math.sign(delta)*Math.min(Math.abs(delta),dt*2.7);
@@ -205,7 +230,7 @@ export function createTable(root:HTMLElement){
   }
   let gaze=0;
   function follow(e:PointerEvent){
-    if(reduce.matches||e.pointerType!=='mouse'||e.buttons||root.clientWidth<760)return;
+    if(arcade||reduce.matches||e.pointerType!=='mouse'||e.buttons||root.clientWidth<760)return;
     const target=(e.clientX/root.clientWidth-.5)*.44;
     if(Math.abs(target-gaze)<.012)return;
     gaze=target;layout()
@@ -213,19 +238,32 @@ export function createTable(root:HTMLElement){
   root.addEventListener('pointermove',follow);
   function layout(){
     const w=root.clientWidth,h=root.clientHeight;
-    if(!cells.length||!w||!h)return;
-    const aspect=w/h,cols=aspect<.87?3:4,rows=12/cols;
+    if(!w||!h)return;
+    const aspect=w/h,portrait=aspect<.87,cols=arcade?Math.sqrt(cells.length||9):portrait?3:4,rows=cells.length/cols;
+    const scale=arcade?(portrait?3.12:3.18)/cols:1;
     camera.aspect=aspect;
     camera.position.set(w>=760?gaze:0,4.35,5.15);
     camera.rotation.order="YXZ";camera.rotation.y=camera.position.x/5.15;
-    camera.rotation.x=-(cols===3?.65:.525);
-    camera.fov=Math.max(54,2*Math.atan((cols===3?.39:.49)/aspect)*180/pi);
+    camera.rotation.x=-(portrait?.65:.525);
+    camera.fov=Math.max(54,2*Math.atan((portrait?.39:.49)/aspect)*180/pi);
     camera.updateProjectionMatrix();camera.updateMatrixWorld();if(canvas.width!==Math.floor(w*renderer.getPixelRatio())||canvas.height!==Math.floor(h*renderer.getPixelRatio()))renderer.setSize(w,h,false);
     tiles.forEach(({group},i)=>{
-      const x=(i%cols-(cols-1)/2)*1.24,z=(Math.floor(i/cols)-(rows-1)/2)*1.26;
+      group.visible=i<cells.length;if(!group.visible)return;
+      // Compensate for perspective on narrow screens so the far row stays tappable.
+      const row=Math.floor(i/cols);
+      const depth=(r:number)=>{
+        const t=r/rows;
+        return -3.55+5.55*t/(.54+.46*t)
+      };
+      const stretch=arcade&&portrait;
+      const z=stretch?(depth(row)+depth(row+1))/2:(row-(rows-1)/2)*1.26*scale;
+      const sx=stretch?scale*(1.15-.12*z):scale;
+      const sz=stretch?(depth(row+1)-depth(row))/1.26:scale;
+      group.scale.set(sx,scale,sz);
+      const x=(i%cols-(cols-1)/2)*1.24*sx;
       group.position.set(x,.065,z);
       const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{
-        const p=new T.Vector3(x+u*.58,.12,z+v*.58).project(camera);
+        const p=new T.Vector3(x+u*.58*sx,.12*scale,z+v*.58*sz).project(camera);
         return [(p.x+1)*w/2,(1-p.y)*h/2]
       });
       const left=Math.min(corners[0][0],corners[3][0]),top=corners[0][1];
@@ -236,20 +274,28 @@ export function createTable(root:HTMLElement){
   }
   reduce.addEventListener('change',invalidate);
   const observer=new MutationObserver(invalidate);
-  root.prepend(canvas);root.classList.add('seated');
+  root.addEventListener('load',invalidate,true);
+  root.prepend(canvas);root.classList.add('seated','pairsTable');
   const size=new ResizeObserver(layout);size.observe(root);
   return {
     deal(buttons:HTMLButtonElement[]){
       observer.disconnect();cells=buttons;
       cells.forEach((b,i)=>{
         const tile=tiles[i];tile.angle=0;
+        if(arcade){
+          observer.observe(b,{attributes:true,attributeFilter:['class','disabled'],childList:true});
+          b.onpointerenter=b.onpointerleave=b.onfocus=b.onblur=invalidate;
+          return
+        }
         tile.print.map=load(b.querySelector<HTMLImageElement>('.ingredient img')!.src);tile.print.needsUpdate=true;
         observer.observe(b,{attributes:true,attributeFilter:['class','disabled']});
         b.onpointerenter=b.onpointerleave=b.onfocus=b.onblur=invalidate
       });layout()
     },
     dispose(){
-      root.removeEventListener("pointermove",follow);dead=true;clearTimeout(fireTimer);reduce.removeEventListener("change",invalidate);cancelAnimationFrame(frameId);observer.disconnect();size.disconnect();
+      root.removeEventListener('load',invalidate,true);
+      if(arcade)root.classList.remove('pairsTable');
+      root.removeEventListener("pointermove" ,follow);dead=true;clearTimeout(fireTimer);reduce.removeEventListener("change",invalidate);cancelAnimationFrame(frameId);observer.disconnect();size.disconnect();
       scene.traverse(o=>{if(o instanceof T.Mesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}});
       maps.forEach(t=>t.dispose());renderer.dispose();root.classList.remove('seated')
     }

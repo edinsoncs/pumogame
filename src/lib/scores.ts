@@ -11,7 +11,7 @@ export const units:Record<string,string>={
 export const lower=(game:string)=>['pumo_kart','pumo_golf','pumo_parejas','pumo_mosaico','pumo_hornos','pumo_intruso'].includes(game);
 export type Player={name:string;age:number;photo?:string};
 export type Run={id:string;game:string;score:number};
-export type Entry={name:string;score:number;mine:boolean};
+export type Entry={playerId:string;name:string;score:number;mine:boolean};
 export type Session={player:Player|null;local:boolean;key:string};
 
 /** Submit the result for the currently mounted game. */

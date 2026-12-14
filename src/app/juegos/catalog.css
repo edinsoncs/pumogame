@@ -49,9 +49,9 @@
   .c-chip.on { background: linear-gradient(#ff4a5c, #d70f31); color: #fff; border-color: transparent; box-shadow: 0 6px 14px rgba(227,23,62,.3); }
   .c-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; }
   .c-card { position: relative; background: #fff; border-radius: 22px; padding: 6px 6px 16px; display: flex; flex-direction: column; align-items: center;
-    box-shadow: 0 10px 26px rgba(40,34,70,.16); transition: transform .2s ease, box-shadow .2s; animation: c-in .5s both; }
+    box-shadow: 0 10px 26px rgba(40,34,70,.16); transition: transform .2s ease, box-shadow .2s; animation: c-in .35s backwards; }
   .c-card:hover { transform: translateY(-6px); box-shadow: 0 18px 34px rgba(40,34,70,.24); }
-  .c-card.star { box-shadow: 0 0 0 3px #ffd35a, 0 14px 32px rgba(255,170,40,.38); }
+  .c-card.star { box-shadow: 0 0 0 2px #ffd35a, 0 5px 0 #ffd35a, 0 11px 20px rgba(40,34,70,.12); }
   .c-card img { width: 100%; aspect-ratio: 210 / 232; object-fit: cover; border-radius: 17px; display: block; }
   .c-card h3 { display: none; }
   .c-genre { display: flex; align-items: center; gap: 8px; font-size: 16px; margin: 14px 4px 12px; color: #1f1d3a; text-align: center; line-height: 1.15; min-height: 37px; }
@@ -59,7 +59,7 @@
   .c-btn { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 10px; width: 86%; height: 50px; border-radius: 999px;
     font-size: 21px; color: #fff !important; background: linear-gradient(#ff4a5c, #d70f31) !important; box-shadow: 0 7px 0 #a80a2a, 0 10px 18px rgba(227,23,62,.35); transition: transform .12s, box-shadow .12s; }
   .c-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 #a80a2a, 0 5px 10px rgba(227,23,62,.35); }
-  .c-btn::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent); transform: skewX(-20deg); animation: c-shine 3.6s 1s infinite; }
+  .c-btn::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent); transform: skewX(-20deg); pointer-events: none; }
   .c-soon { position: absolute; top: 46%; left: 50%; transform: translateX(-50%) rotate(-6deg); box-shadow: 0 4px 10px rgba(31,29,58,.3); padding: 4px 11px; border-radius: 999px; background: rgba(31,29,58,.82); color: #fff; font-size: 13px; letter-spacing: .5px; }
   .c-card.hide { display: none; }
   .c-empty { display: none; grid-column: 1 / -1; text-align: center; font-size: 20px; padding: 30px; color: #6b5a78; }
@@ -73,7 +73,18 @@
   @media (max-width: 1360px) { .c-nav button { padding: 10px 14px; font-size: 17px; } .c-search { width: 200px; } .c-chip { padding: 8px 13px; font-size: 15px; } .c-title { font-size: 29px; } }
   @media (max-width: 1180px) { .c-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .c-row { flex-wrap: wrap; } .c-chips { margin-left: 0; flex-wrap: wrap; } .c-search { display: none; } }
   @media (max-width: 1060px) { .c-nav { display: none; } }
-  .c-btn { white-space: nowrap; }
+  .c-btn { white-space: nowrap; font-weight: 900; letter-spacing: .045em; min-height: 44px; margin-inline: auto; text-shadow: 0 2px #a80a2a; }
+  .c-card .c-btn:focus-visible { outline: 3px solid #5f1fc2; outline-offset: 5px; }
+  .c-card .c-btn svg { width: 1.18em; height: 1.18em; }
+  .c-card .c-btn::before { content: ''; position: absolute; inset: 2px 6% 55%; border-radius: 999px; background: linear-gradient(#ffffff38, transparent); }
+  @media (hover:hover) { .c-btn:hover::after { animation: c-shine 1.8s; } }
+  @media (min-width:901px) {
+    .c-card .c-info { width:100%; flex:1; display:flex; flex-direction:column; align-items:center; }
+    .c-genre { font-size:clamp(14px,1.08vw,16px); margin:10px 6px; justify-content:center; gap:5px; }
+    .c-genre svg { color:#5f1fc2; }
+    .c-btn { margin-top:auto; width:92%; height:46px; }
+    .c-grid { row-gap:24px; }
+  }
   @media (min-width: 901px) and (max-width: 1500px) { .c-btn { font-size: 17px; gap: 6px; } }
   /* phones and narrow tablets: the mobile design */
   @media (max-width: 900px) {
@@ -113,3 +124,24 @@
     .c-bn { flex: 1 1 0; min-width: 0; padding: 6px 2px; font-size: 11px; } .c-bn.on { flex: 1.3 1 0; padding: 6px 4px; } .c-bn svg { font-size: 22px; }
   }
 
+
+  @media(max-width:900px){
+    .c-grid {row-gap:18px}
+    .c-card .c-info {padding-bottom:9px}
+    .c-card h3 {font-size:clamp(16px,2.4vw,19px);overflow-wrap:anywhere}
+    .c-card.wide h3 {font-size:clamp(16px,3vw,23px)}
+    .c-genre svg {color:#5f1fc2}
+    .c-btn {gap:5px;font-size:16px}
+  }
+  @media(max-width:560px){
+    .c-card:not(.wide) .c-info {justify-content:flex-start}
+    .c-card:not(.wide) .c-btn {margin-top:auto}
+    .c-grid {column-gap:13px}
+    .c-card.wide img {width:50%}
+  }
+  @media(prefers-reduced-motion:reduce){.cat .c-card,.cat .c-btn::after{animation:none;transition:none}}
+  @media(max-width:480px){
+    .c-title {font-size:clamp(17px,5.6vw,25px);gap:7px}
+    .c-title svg {font-size:1.15em}
+    .c-title i {margin-left:0}
+  }

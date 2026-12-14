@@ -31,3 +31,21 @@
  .pumoClub .clubEnd{padding:0;gap:9px}.pumoClub header b{font-size:18px;padding:2px 6px}
  .pumoClub header button{font-size:12px;padding:4px}
 }
+
+.pumoClub.garden3d{overflow:hidden;background:#77c6fa}
+.garden3d canvas,.pumoClub.garden3d main,.pumoClub.garden3d section{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;padding:0!important;background:none;box-shadow:none}
+.garden3d header{position:absolute;top:var(--edge-t);left:var(--edge-l);right:var(--edge-r);width:auto;z-index:2}
+.garden3d header b{display:none}
+.garden3d output,.garden3d main>p,.garden3d h1{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;pointer-events:none;z-index:1}
+.garden3d output{top:var(--edge-t);background:#241241ec;color:#ffeb86;padding:12px 20px}
+.garden3d main>p{bottom:var(--edge-b);padding:10px 18px;background:#1d1241e6;border-radius:22px;font-size:15px}
+.garden3d h1{display:none}
+.pumoClub.garden3d section button{position:absolute;transform:translate(-50%,-50%);background:transparent;box-shadow:none;padding:0;border-radius:48%;min-height:0}
+.garden3d section button img{display:none}
+.garden3d section button.soil[aria-label=Tierra]{pointer-events:none}
+.garden3d .clubEnd{position:absolute;inset:0;width:100%;align-content:center;background:#14073088;backdrop-filter:blur(3px);gap:10px;text-shadow:0 3px #371650}
+.garden3d .clubEnd img{width:min(28vw,20dvh,155px)}
+.garden3d:has(.clubEnd:not([hidden])) h1{display:block;top:calc(50% - min(22vh,155px) - 48px);font-size:clamp(28px,6vh,48px)}
+.garden3d:has(.clubEnd:not([hidden])) output,.garden3d:has(.clubEnd h2) h1{display:none}
+@media(max-width:540px){.garden3d output{top:calc(var(--edge-t) + 52px);font-size:15px}}
+@media(max-height:500px){.garden3d main>p{font-size:12px;padding:5px 10px;bottom:5px}.garden3d .clubEnd{gap:6px}.garden3d .clubEnd img{width:15vh}}

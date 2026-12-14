@@ -30,12 +30,11 @@ function db(){
   return getFirestore(app,'game')
 }
 type RecordRow={name:string;score:number;owner:string};
-type Data={player:Player|null;runs:Record<string,Run>;best:Record<string,Record<string,RecordRow>>};
+type Data={players:Record<string,Player>;runs:Record<string,Run>;best:Record<string,Record<string,RecordRow>>};
 async function preview():Promise<Data>{
   try{return JSON.parse(await readFile(dir+'/data.json','utf8'))}
-  catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;return {player:null,runs:{},best:{}}}
+  catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;return {players:{},runs:{},best:{}}}
 }
-type Preview=Omit<Data,'player'>&{players:Record<string,Player>};
 let pending=Promise.resolve();
 async function action(req:NextRequest){
   const write=req.method==='POST';
@@ -46,7 +45,7 @@ async function action(req:NextRequest){
   if(!dev&&(!secret||secret.length<32||local))return response({error:'setup'},503);
   const token=req.cookies.get(cookie)?.value||'';
   const uid=digest((secret||'preview')+token);
-  const files=dev?await preview() as unknown as Preview:null;
+  const files=dev?await preview():null;
   if(files)files.players??={};
   const store=dev?null:db();
   const profiles=store?.collection('players');
@@ -75,7 +74,7 @@ async function action(req:NextRequest){
     const order=lower(id)?1:-1;
     const rows=files?Object.values(files.best[id]||{}).sort((a,b)=>order*(a.score-b.score)).slice(0,50):
       (await store!.collection('boards/'+id+'/entries').orderBy('score',order===1?'asc':'desc').limit(50).get()).docs.map(d=>d.data() as RecordRow);
-    return rows.map(r=>({name:r.name,score:r.score,mine:r.owner===uid}))
+    return rows.map(r=>({playerId:digest("ranking:"+r.owner).slice(0,20),name:r.name,score:r.score,mine:r.owner===uid}))
   };
   if(!write&&game==='all'){
     const all=await Promise.all(games.map(async g=>[g.id,await board(g.id)] as const));

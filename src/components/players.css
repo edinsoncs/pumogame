@@ -25,3 +25,63 @@
 .rankTable tbody tr:nth-child(-n+3) td:first-child{font-weight:900;color:#d51137}
 .rankTable tr.mine{background:#ffe5a0}
 .rankGame{background:#fff;border-radius:16px;padding:12px;text-align:left}
+
+/* Player entry */
+.playerLobby.arcadeEntry{
+  isolation:isolate;position:relative;overflow:hidden;
+  padding:max(24px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(36px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
+  background:radial-gradient(ellipse at 50% 34%,#b86fff 0%,#7132d8 36%,#3b178d 70%,#1d0a57);
+  font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;
+}
+.arcadeEntry::before,.arcadeEntry::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.arcadeEntry::before{background:url(/games/club/arcade.svg) center/300px auto;opacity:.12}
+.arcadeEntry::after{background:repeating-conic-gradient(from 6deg at 50% 35%,#fff1 0 8deg,transparent 8deg 20deg);mask-image:radial-gradient(ellipse at 50% 35%,black,transparent 66%)}
+.arcadeEntry form{
+  --stage:clamp(170px,28dvh,248px);
+  position:relative;margin-top:var(--stage);width:min(100%,424px);
+  background:linear-gradient(165deg,#fff 15%,#f6efff);border:4px solid white;
+  padding:34px clamp(18px,5vw,36px) 20px;gap:15px;border-radius:34px;
+  box-shadow:0 7px #caa9ff,0 12px #401681,0 24px 48px #16054475
+}
+.arcadeEntry .arcadeHero{position:absolute;bottom:100%;width:100%;height:var(--stage);pointer-events:none}
+.arcadeEntry .arcadeLogo{display:block;width:46%;height:29%;margin:auto;filter:brightness(0) invert(1) drop-shadow(0 4px 0 #431696)}
+.arcadeEntry .arcadeMascot{position:absolute;width:52%;height:80%;bottom:-10%;left:24%;filter:drop-shadow(0 10px 6px #350d6354);animation:arcadeFloat 3.6s ease-in-out infinite}
+.arcadeEntry .arcadeSlice,.arcadeEntry .arcadeStar{position:absolute;width:15%;height:auto;left:8%;top:51%;transform:rotate(-17deg);filter:drop-shadow(0 6px 3px #340b7966)}
+.arcadeEntry .arcadeStar{left:auto;right:10%;width:12%;top:46%;transform:rotate(15deg)}
+.arcadeEntry h1{font:1000 clamp(29px,5vmin,38px)/1.07 "Trebuchet MS",Arial,sans-serif;color:#321267;letter-spacing:-1.6px}
+.arcadeEntry label{font-weight:800;font-size:15px;color:#42206b}
+.arcadeEntry .entryField{position:relative;display:flex;align-items:center}
+.arcadeEntry .entryField svg,.arcadeEntry .entryPrivacy svg{width:23px;position:absolute;left:14px;stroke:#813cdd;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.arcadeEntry .entryField svg:last-child{left:auto;right:14px}
+.arcadeEntry input,.arcadeEntry select{appearance:none;min-height:51px;padding:10px 40px 10px 48px;box-shadow:inset 0 3px 5px #3612630c;border-color:#ded1f3;font-size:17px}
+.arcadeEntry input::placeholder,.arcadeEntry select:invalid{color:#796990;opacity:1}
+.arcadeEntry :is(input,select,button):focus-visible{outline:3px solid #aa72ff;outline-offset:2px}
+.playerLobby.arcadeEntry .entryPlay{
+ display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin:6px 0;
+ background:linear-gradient(#ff4864,#e30741);border:2px solid #fa2751;border-radius:19px;
+ font-size:24px;font-weight:1000;box-shadow:inset 0 3px #ffffff42,0 6px #a70839,0 10px 16px #cf003533;text-shadow:0 2px #a70839
+}
+.arcadeEntry .entryPlay svg{width:23px;fill:currentColor}
+.arcadeEntry .entryPlay:active{transform:translateY(4px);box-shadow:0 2px #a70839}
+.arcadeEntry .entryPrivacy{font-size:13px;font-weight:600;line-height:1.35;color:#66557d}
+.arcadeEntry .entryPrivacy svg{position:static;width:15px;vertical-align:-2px;margin-right:4px}
+.arcadeEntry small{border-top:1px solid #dcccf0;padding-top:10px;font-size:12px;color:#755e92}
+@keyframes arcadeFloat{50%{transform:translateY(-6px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.arcadeEntry .arcadeMascot{animation:none}}
+@media(max-height:740px){.arcadeEntry form{--stage:164px;gap:10px;padding-block:25px 14px}.arcadeEntry input,.arcadeEntry select{min-height:46px}.arcadeEntry .entryPlay{min-height:48px}}
+@media(orientation:landscape) and (max-height:560px){
+ .arcadeEntry form{margin:0 0 0 34%;width:min(62%,415px);gap:8px;padding:14px 20px}
+ .arcadeEntry .arcadeHero{right:104%;bottom:18%;width:60%;height:65%}
+ .arcadeEntry .arcadeMascot{width:80%;left:10%}.arcadeEntry .arcadeLogo{width:82%}
+ .arcadeEntry .arcadeSlice{left:0}.arcadeEntry .arcadeStar{right:0}
+ .arcadeEntry h1{font-size:26px}
+}
+.arcadeEntry .arcadeMascot{height:76%}
+@media(orientation:landscape) and (max-height:430px){
+ .playerLobby.arcadeEntry{padding-block:8px 18px}
+ .arcadeEntry form{padding:9px 16px;gap:6px;border-radius:22px}
+ .arcadeEntry label{gap:3px;font-size:14px}
+ .arcadeEntry input,.arcadeEntry select,.playerLobby.arcadeEntry .entryPlay{min-height:44px;padding-block:6px}
+ .arcadeEntry .entryPrivacy{font-size:12px}
+ .arcadeEntry small{padding-top:4px}
+}

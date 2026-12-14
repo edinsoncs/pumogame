@@ -88,3 +88,21 @@
  .pairsTable.seated p{display:none}
  .pairsTable.seated output{top:8px;bottom:auto;left:50%;transform:translateX(-50%);font-size:12px;padding:7px}
 }
+[data-arcade].seated section button{background:transparent!important}
+[data-arcade].seated section button>*,
+[data-arcade=mosaico] section img,
+[data-arcade]:has(.clubEnd:not([hidden])) main>p,
+[data-arcade]:has(.clubEnd:not([hidden])) h1,
+[data-arcade]:has(.clubEnd:not([hidden])) output{display:none}
+[data-arcade] .clubEnd{box-sizing:border-box;gap:12px}
+[data-arcade] .clubEnd h2{font-size:clamp(24px,5vh,44px);text-shadow:0 4px #752c15}
+[data-arcade] .clubEnd p.intro{position:static;transform:none;display:block;max-width:min(95%,390px);background:none;font-size:clamp(15px,2.4vh,20px)}
+[data-arcade] .clubEnd img{width:min(32vw,23vh,186px)}
+[data-arcade].seated output{white-space:normal;width:max-content;max-width:92%}
+[data-arcade=mosaico]:not(.seated) .movable small{background:#08794f}
+.garden3d output i{position:absolute;bottom:2px;left:8%;width:84%;height:4px;background:#a5fb68;border-radius:4px;transform-origin:left}
+@media(max-height:520px){
+ [data-arcade].seated .clubEnd{padding-top:62px;gap:5px}
+ [data-arcade].seated .clubEnd img{display:none}
+ [data-arcade].seated output{max-width:calc(100% - 205px)}
+}

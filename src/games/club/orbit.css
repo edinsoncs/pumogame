@@ -1,0 +1,81 @@
+.pumoClub[data-arcade=tres]{
+ --beam:#6afaff;--pink:#ff75d7;
+ background:radial-gradient(ellipse at 75% 48%,#7320b0aa,transparent 58%),radial-gradient(ellipse at 0 30%,#1566ac,transparent 53%),#090a35;
+ isolation:isolate;
+}
+[data-arcade=tres][data-turn="2"]{--beam:var(--pink)}
+.orbit,.orbit:before,.orbit:after{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.orbit{z-index:-1;background:radial-gradient(1px 1px at 31% 29%,white,transparent) 0 0/47px 83px,radial-gradient(2px 2px at 80% 47%,#c3eeff,transparent) 0 0/103px 139px}
+.orbit:before{content:'';top:56%;background:repeating-linear-gradient(90deg,#6ddaff55 0 2px,transparent 2px 74px),repeating-linear-gradient(#bf6aff55 0 2px,transparent 2px 55px),linear-gradient(#6624c0,#080c3b);transform-origin:top;transform:perspective(300px) rotateX(63deg);box-shadow:0 -4px 26px #d481ff;border-top:3px solid #ffcfff}
+.orbit:after{content:'';background:linear-gradient(transparent 55%,#05062799)}
+.orbit i{position:absolute;top:17%;right:5%;width:clamp(110px,21vw,360px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 27% 18%,#ffcca6,#fd688e 25%,#8d35ba 50%,#251459 74%);box-shadow:inset 4px 3px 9px #ffe2cc,0 0 52px #f262cd77;transform:rotate(-25deg)}
+.orbit i:first-child:before{content:'';position:absolute;inset:34% -34%;border-radius:50%;border:clamp(6px,1vw,22px) solid #ffbc92;border-top-color:transparent;clip-path:polygon(0 0,21% 0,21% 56%,79% 56%,79% 0,100% 0,100% 100%,0 100%)}
+.orbit i:nth-child(2){left:5%;top:37%;width:9vw;background:radial-gradient(circle at 32% 20%,#ddffff,#31cbd6,#233189 68%);box-shadow:0 0 30px #23beef}
+.orbit i:last-of-type{width:140px;height:2px;left:45%;top:0;background:linear-gradient(90deg,white,transparent);animation:meteor 6s infinite}
+@keyframes meteor{0%{transform:rotate(-33deg)}25%,100%{transform:translate(-65vw,42vw) rotate(-33deg)}}
+.orbit em{position:absolute;top:-16px;width:9px;height:15px;animation:confetti 1.6s ease-in forwards}
+@keyframes confetti{to{transform:translate(5vw,110vh) rotate(680deg)}}
+[data-arcade=tres] h1,[data-arcade=tres] .clubEnd h2{font-style:italic;text-transform:uppercase;line-height:1.04;text-shadow:0 4px #713edc,0 7px #36187d!important}
+[data-arcade=tres] p{padding:7px 12px;border-radius:14px;background:#110d43cc}
+[data-arcade=tres] .duel,.faceoff,.duel span{display:flex;align-items:center;justify-content:center;gap:10px}
+.duel span{padding:3px 12px;background:#110e42;border:2px solid #626ba9;border-radius:30px}
+.duel img{width:42px;height:42px;object-fit:contain}
+.duel b{font-size:23px}
+.duel strong,.faceoff strong{font-style:italic;color:#ffe454;font-weight:1000}
+[data-turn="1"] .duel span:first-child,[data-turn="2"] .duel span:last-child{border-color:var(--beam);box-shadow:0 0 16px color-mix(in srgb,var(--beam) 55%,transparent)}
+[data-arcade=tres] output{color:var(--beam);background:#100c41;font-size:16px}
+[data-arcade=tres]:has(.clubEnd:not([hidden])) .duel{display:none}
+.pumoClub[data-arcade=tres] .faceoff img{width:min(35vw,25vh,192px);animation:floatPlayer 2s infinite alternate ease-in-out}
+.pumoClub[data-arcade=tres] .faceoff img:last-child{animation-delay:-2s}
+.faceoff strong{font-size:clamp(26px,5vw,56px);text-shadow:0 4px #be3162}
+@keyframes floatPlayer{to{transform:translateY(-9px) rotate(6deg)}}
+.pumoClub[data-arcade=tres]:not(.seated) section{
+ position:relative;box-sizing:border-box;gap:0;padding:0;border:5px solid #9dbaff;border-radius:8%;background:#151048;
+ width:min(94%,max(238px,100dvh - 350px),465px);
+ box-shadow:0 0 0 5px #432c98,0 13px #200f58,0 17px #6646c9,0 26px 35px #0b032e,0 0 28px var(--beam);
+ transform:perspective(1100px) rotateX(9deg);margin: auto;
+}
+[data-arcade=tres] section button{
+ border:2px solid #211755;border-radius:21%;background:radial-gradient(circle,#644fc0,#392880);box-shadow:inset 0 3px #ab93ff,inset 0 -7px #2c1e6e;
+}
+[data-arcade=tres] section button:enabled:before{content:'';position:absolute;width:15%;height:15%;border-radius:50%;border:2px solid #aba3ff80}
+[data-arcade=tres] section button:enabled:is(:hover,:focus-visible){background:#2863ab;box-shadow:inset 0 0 20px #46edff}
+[data-arcade=tres] section button:disabled{--team:#4ffaff;background:radial-gradient(circle,#36a9dd,#163579);box-shadow:inset 0 0 0 3px var(--team),inset 0 0 20px var(--team)}
+[data-arcade=tres] section button[data-side="2"]{--team:#ff7bd5;background:radial-gradient(circle,#c857bc,#762567)}
+[data-arcade=tres] section button:disabled:after{content:'';position:absolute;inset:0;border-radius:50%;border:6px solid white;animation:pulseRing .52s both}
+@keyframes pulseRing{from{transform:scale(.1)}to{opacity:0;transform:scale(1.35)}}
+[data-arcade=tres] section img{animation:land .42s both;filter:drop-shadow(0 7px 3px #13084099)}
+@keyframes land{0%{transform:translateY(-80%) rotate(-24deg);opacity:0}60%{transform:translateY(7%) scale(1.1,.85)}80%{transform:translateY(-5%)}}
+[data-arcade=tres] section button.lit{background:#ffbf36;box-shadow:inset 0 0 25px white}
+[data-arcade=tres] section svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 6px var(--beam))}
+[data-arcade=tres] section path{stroke:white;stroke-width:6;stroke-linecap:round;stroke-dasharray:1;animation:beamDraw .52s ease-out both}
+@keyframes beamDraw{from{stroke-dashoffset:1}}
+@media(max-width:480px){.duel span{font-size:14px;gap:6px;padding:3px 8px}.duel img{width:32px;height:32px}.orbit i{opacity:.65}}
+@media(max-height:520px) and (orientation:landscape){
+ .pumoClub[data-arcade=tres]:not(.seated) section{width:min(90%,82dvh)}
+ .pumoClub[data-arcade=tres] .faceoff img{width:18vh}
+ .duel span{gap:4px;padding:2px 6px;font-size:14px}.duel img{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){.orbit em,[data-arcade=tres] section button:disabled:after{display:none}.pumoClub[data-arcade=tres] *,.pumoClub[data-arcade=tres] *:after{animation:none!important}}
+[data-arcade=tres] .clubEnd img,[data-arcade=tres] .duel img{object-fit:contain;box-sizing:border-box;padding:4px;height:auto;aspect-ratio:1}
+[data-arcade=tres] .faceoff img{height:auto;object-fit:contain}
+.pumoClub.space3d{touch-action:none;user-select:none}
+.space3d .orbit canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.space3d .orbit em{z-index:2}
+.space3d .orbit i:not(:last-of-type){display:none}
+.pumoClub.space3d[data-arcade=tres]:not(.seated) section,.pumoClub.space3d[data-arcade=tres] section button{border:0;box-shadow:none;background:none;transform:none;overflow:visible}
+.pumoClub.space3d[data-arcade=tres] section button:before,.space3d section img{display:none}
+.space3d main:after{content:'Arrastra para girar · Toca para jugar';color:#cef6ff;font-size:14px;pointer-events:none}
+.space3d main:has(.clubEnd:not([hidden])):after{content:'Arrastra para girar los planetas'}
+@media(max-height:520px) and (orientation:landscape){.space3d main:after{display:none}}
+@media(max-width:800px) and (min-height:521px){
+ .pumoClub.space3d[data-arcade=tres]:not(.seated) main{padding:10px 12px 14px;gap:6px}
+ .space3d[data-arcade=tres] h1{font-size:clamp(23px,4.2dvh,38px)}
+ .space3d[data-arcade=tres] main>p{font-size:15px;line-height:1.15;padding:5px 8px}
+ .space3d[data-arcade=tres] output{font-size:14px;padding:6px 10px}
+ .pumoClub.space3d[data-arcade=tres]:not(.seated) section{width:min(90%,100dvh - 314px,450px)}
+}
+@media(min-width:801px) and (min-height:521px){
+ .pumoClub.space3d[data-arcade=tres]:not(.seated) main{gap:6px;padding:10px 12px 14px}
+ .pumoClub.space3d[data-arcade=tres]:not(.seated) section{width:min(90%,100dvh - 350px,465px)}
+}
