@@ -2,10 +2,21 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import Players from '@/components/Players';
+import ServiceWorker from '@/components/ServiceWorker';
 
 export const metadata: Metadata = {
   title: 'PUMO GAMES',
   description: 'Juegos de Pumo: PumocMan, PumoPolis y más, para niños, jóvenes y adultos.',
+  applicationName: 'PUMO GAMES',
+  appleWebApp: {
+    capable: true,
+    title: 'PUMO GAMES',
+    statusBarStyle: 'black-translucent',
+  },
+  icons: {
+    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -20,7 +31,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body><Players>{children}</Players></body>
+      <body>
+        <Players>{children}</Players>
+        <ServiceWorker />
+      </body>
     </html>
   );
 }
