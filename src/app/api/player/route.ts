@@ -1,5 +1,5 @@
 import {NextRequest,NextResponse} from 'next/server';
-import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
+import {createHash,randomBytes} from 'node:crypto';
 import {mkdir,readFile,writeFile,rename} from 'node:fs/promises';
 import {cert,getApps,initializeApp} from 'firebase-admin/app';
 import {getFirestore} from 'firebase-admin/firestore';
@@ -52,7 +52,7 @@ async function action(req:NextRequest){
   const profiles=store?.collection('players');
   const current=/^[a-f0-9]{64}$/.test(token)?files?files.players[uid]:(await profiles!.doc(uid).get()).data() as Player:undefined;
   const game=req.nextUrl.searchParams.get('game');
-  if(!write&&!game)return response({player:current||null,key:current?uid.slice(0,20):'',local:dev,invite:!dev&&!current});
+  if(!write&&!game)return response({player:current||null,key:current?uid.slice(0,20):'',local:dev,invite:false});
   const saveFile=async()=>{
     if(!files)return;
     await mkdir(dir,{recursive:true,mode:0o700});
@@ -60,7 +60,6 @@ async function action(req:NextRequest){
     await rename(dir+'/save.tmp',dir+'/data.json')
   };
   if(write&&input.action==='profile'){
-    if(!current&&!dev&&(!secret||!timingSafeEqual(Buffer.from(digest(secret)),Buffer.from(digest(String(input.invite))))))return response({},403);
     const name=typeof input.name==='string'?input.name.trim():'',age=input.age;
     if(!/^[\p{L}\p{M}\d ._-]{1,18}$/u.test(name)||!Number.isInteger(age)||age<1||age>110)return response({},400);
     const fresh=randomBytes(32).toString('hex'),owner=digest((secret||'preview')+fresh);
