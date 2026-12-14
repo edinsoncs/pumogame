@@ -7,13 +7,23 @@ import {games,units,lower,type Entry} from '@/lib/scores';
 /** Leaderboards expose aliases and scores only. Photos stay on the owner's profile. */
 export default function RankingPage(){
   const {session,change,refresh}=usePlayer();
-  const [game,pick]=useState('pumocman'),[rows,set]=useState<Entry[]|null>(null);
-  const [error,fail]=useState(''),[busy,wait]=useState(false);
+  const [game,pick]=useState('pumocman'),[boards,set]=useState<Record<string,Entry[]>|null>(null);
+  const [error,fail]=useState(''),[busy,wait]=useState(false),[updated,stamp]=useState(0);
+  const ready=!!session?.player;
   useEffect(()=>{
-    let live=true;set(null);fail('');
-    api(undefined,game).then(r=>{if(live)set(r)}).catch(e=>{if(live)fail(e.message)});
-    return ()=>{live=false}
-  },[game]);
+    if(!ready)return;
+    let live=true;
+    const load=()=>api(undefined,'all').then(r=>{if(live){set(r);fail('');stamp(Date.now())}}).catch(e=>{if(live)fail(e.message)});
+    const later=()=>{setTimeout(load,1500)};
+    void load();
+    const timer=setInterval(load,5000);
+    window.addEventListener('focus',load);window.addEventListener('online',load);window.addEventListener('pumo-result',later);
+    return ()=>{live=false;clearInterval(timer);window.removeEventListener('focus',load);window.removeEventListener('online',load);window.removeEventListener('pumo-result',later)}
+  },[ready]);
+  const rows=boards?.[game]??null;
+  const table=(id:string,list:Entry[])=><table className="rankTable"><thead><tr><th>#</th><th>Jugador</th><th>{units[id]||'pts'}</th></tr></thead>
+    <tbody>{list.length?list.map((r,i)=><tr key={i} className={r.mine?'mine':''}><td>{i+1}</td><td>{r.name}{r.mine?' (tú)':''}</td><td>{r.score}</td></tr>):<tr><td colSpan={3}>Sin partidas todavía</td></tr>}</tbody></table>;
+  const names=boards?[...new Set(Object.values(boards).flat().map(r=>r.name))].sort():[];
   const me=session?.player;
   if(!me)return null;
   async function photo(file?:File){
@@ -33,12 +43,19 @@ export default function RankingPage(){
   return <main className="playerLobby"><article>
     <Link href="/juegos">Volver a los juegos</Link>
     <strong>PUMO</strong><h1>Ranking</h1>
-    <select aria-label="Juego" value={game} onChange={e=>pick(e.target.value)}>{games.map(g=><option key={g.id} value={g.id}>{g.title}</option>)}</select>
-    <p>Mejor resultado por jugador · {lower(game)?'Menos es mejor':'Más es mejor'}</p>
+    <p>Sincronizado con la base de datos{updated?' · '+new Date(updated).toLocaleTimeString():''}</p>
     {error&&<p role="alert">{error}</p>}
-    {!rows&&!error&&<p>Cargando…</p>}
-    {rows?.length===0&&<p>¡Juega la primera partida!</p>}
-    <ol>{rows?.map((row,i)=><li className={row.mine?'mine':''} key={i}><span>{i+1}. {row.name}{row.mine?' (tú)':''}</span><b>{row.score} {units[game]||'pts'}</b></li>)}</ol>
+    {!boards&&!error&&<p>Cargando…</p>}
+    {boards&&<>
+      <select aria-label="Juego" value={game} onChange={e=>pick(e.target.value)}>{games.map(g=><option key={g.id} value={g.id}>{g.title}</option>)}</select>
+      <p>Mejor resultado por jugador · {lower(game)?'Menos es mejor':'Más es mejor'}</p>
+      {rows&&table(game,rows)}
+      <h2>Tabla general</h2>
+      <div className="rankScroll"><table className="rankTable"><thead><tr><th>Jugador</th>{games.map(g=><th key={g.id}>{g.title}</th>)}</tr></thead>
+        <tbody>{names.length?names.map(n=><tr key={n} className={n===me.name?'mine':''}><td>{n}</td>{games.map(g=>{const r=boards[g.id]?.find(x=>x.name===n);return <td key={g.id}>{r?r.score:'–'}</td>})}</tr>):<tr><td colSpan={games.length+1}>¡Juega la primera partida!</td></tr>}</tbody></table></div>
+      <h2>Ranking por juego</h2>
+      {games.map(g=><section key={g.id} className="rankGame"><h3>{g.title}</h3>{table(g.id,boards[g.id]||[])}</section>)}
+    </>}
     <img className="portrait" src={me.photo||'/games/pumocman/home/purple_hero.webp'} alt="Tu perfil"/>
     <b>{me.name}</b>
     <details><summary>Mi foto privada</summary>

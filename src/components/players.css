@@ -14,3 +14,14 @@
 .playerLobby li.mine{background:#ffe5a0}
 .playerLobby .portrait{object-fit:cover;border-radius:50%}
 .playerNotice{position:fixed;bottom:0;left:50%;transform:translateX(-50%);pointer-events:none;z-index:3000;color:white;background:#2c105a;padding:5px 12px;font:14px Arial;white-space:nowrap}
+
+.playerLobby article:has(.rankTable){width:min(100%,760px)}
+.playerLobby h2{font:900 20px Arial;margin:8px 0 0;text-align:left}
+.playerLobby h3{font:900 16px Arial;margin:0 0 6px;text-align:left}
+.rankScroll{overflow-x:auto;border-radius:12px}
+.rankTable{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+.rankTable th,.rankTable td{padding:9px 8px;border-bottom:1px solid #e6d6c6;white-space:nowrap}
+.rankTable th{background:#6028af;color:#fff;font-size:12px}
+.rankTable tbody tr:nth-child(-n+3) td:first-child{font-weight:900;color:#d51137}
+.rankTable tr.mine{background:#ffe5a0}
+.rankGame{background:#fff;border-radius:16px;padding:12px;text-align:left}

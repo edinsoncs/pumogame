@@ -39,10 +39,10 @@ type Preview=Omit<Data,'player'>&{players:Record<string,Player>};
 let pending=Promise.resolve();
 async function action(req:NextRequest){
   const write=req.method==='POST';
-  if(write&&(req.headers.get('content-type')!=='application/json'||new URL(req.headers.get('origin')||'https://invalid.invalid').host!==req.headers.get('host')))return response({},403);
+  if(write&&(req.headers.get('content-type')!=='application/json'||![req.headers.get('host'),req.headers.get('x-forwarded-host')].includes(new URL(req.headers.get('origin')||'https://invalid.invalid').host)))return response({},403);
   if(Number(req.headers.get('content-length'))>180000)return response({},413);
   const input=write?await req.json():{};
-  const dev=local&&['localhost','127.0.0.1','[::1]'].includes(req.nextUrl.hostname);
+  const dev=local;
   if(!dev&&(!secret||secret.length<32||local))return response({error:'setup'},503);
   const token=req.cookies.get(cookie)?.value||'';
   const uid=digest((secret||'preview')+token);
@@ -72,12 +72,17 @@ async function action(req:NextRequest){
     return res
   }
   if(!current)return response({},401);
-  if(!write&&game&&validGame(game)){
-    const order=lower(game)?1:-1;
-    const rows=files?Object.values(files.best[game]||{}).sort((a,b)=>order*(a.score-b.score)).slice(0,50):
-      (await store!.collection('boards/'+game+'/entries').orderBy('score',order===1?'asc':'desc').limit(50).get()).docs.map(d=>d.data());
-    return response(rows.map(r=>({name:r.name,score:r.score,mine:r.owner===uid})))
+  const board=async(id:string)=>{
+    const order=lower(id)?1:-1;
+    const rows=files?Object.values(files.best[id]||{}).sort((a,b)=>order*(a.score-b.score)).slice(0,50):
+      (await store!.collection('boards/'+id+'/entries').orderBy('score',order===1?'asc':'desc').limit(50).get()).docs.map(d=>d.data() as RecordRow);
+    return rows.map(r=>({name:r.name,score:r.score,mine:r.owner===uid}))
+  };
+  if(!write&&game==='all'){
+    const all=await Promise.all(games.map(async g=>[g.id,await board(g.id)] as const));
+    return response(Object.fromEntries(all))
   }
+  if(!write&&game&&validGame(game))return response(await board(game))
   if(write&&input.action==='photo'){
     const player={...current};
     if(input.photo===null)delete player.photo;
