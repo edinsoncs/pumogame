@@ -1,5 +1,5 @@
 import {score as submitScore} from '@/lib/scores';
-import {art,collection,pieces,pizza,rules as R} from './config';
+import {art,collection,pieces,rules as R} from './config';
 import type { Nav } from '@/components/GameHost';
 
 const rand=(n:number)=>Math.floor(Math.random()*n);
@@ -9,7 +9,6 @@ function shuffle(a:number[]){
   return a
 }
 const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-const near=(a:number,b:number)=>Math.abs(a%3-b%3)+Math.abs(Math.floor(a/3)-Math.floor(b/3))===1;
 const food=(i:number)=>art+'pumocman/ingredients/'+pieces[i]+'.webp';
 const pic=(src:string)=>'<img draggable="false" alt="" src="'+src+'">';
 const friend=(name:string)=>art+'home/'+name+'.webp';
@@ -34,7 +33,6 @@ export function mount(root:HTMLElement,nav:Nav,opts?:Record<string,unknown>){
       const b=document.createElement('button');b.ariaLabel='Casilla '+(i+1);
       b.onclick=()=>{if(!locked)tap(i)};board.append(b);return b
     })
-    if(game!=='parejas')table?.deal(cells)
   }
   function finish(msg:string,points:number){
     submitScore(points);
@@ -163,70 +161,6 @@ export function mount(root:HTMLElement,nav:Nav,opts?:Record<string,unknown>){
       }
     }
   }
-  function mosaic(){
-    grid(9,3);const tiles=range(9);let hole=8,moves=0;
-    function swap(i:number){tiles[hole]=tiles[i];tiles[i]=8;hole=i}
-    function draw(){
-      tiles.forEach((v,i)=>{
-        const b=cells[i];b.disabled=v===8;b.ariaLabel=b.disabled?'Hueco':'Pieza '+(v+1);
-        b.style.background=v===8?'#231044':'#fff4d8 url('+pizza+') '+v%3*50+'% '+Math.floor(v/3)*50+'% / 300% 300%';
-        b.className=near(hole,i)?'movable':'';
-        b.innerHTML=v===8?'':pic(pizza)+'<small>'+(v+1)+'</small>'
-      });say('Ordena del 1 al 8 · '+moves+(moves===1?' movimiento':' movimientos'))
-    }
-    let previous=-1;
-    for(let n=0;n<R.scramble;n++){
-      const options=range(9).filter(j=>near(hole,j)&&j!==previous);previous=hole;swap(options[rand(options.length)])
-    }
-    const solved=()=>tiles.every((n,i)=>n===i);
-    if(solved())swap(7);draw();
-    tap=i=>{
-      if(!near(hole,i))return;
-      const dest=cells[hole],from=cells[i].getBoundingClientRect(),to=dest.getBoundingClientRect();
-      swap(i);moves++;draw();
-      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-        dest.animate([{transform:'translate('+(from.x-to.x)+'px,'+(from.y-to.y)+'px)'},{transform:'none'}],{duration:165,easing:'ease-out'});
-      if(solved()){
-        locked=true;cells[8].style.background='#fff4d8 url('+pizza+') 100% 100% / 300% 300%';
-        later(800,()=>finish('¡Pizza lista en '+moves+' pasos!',moves))
-      }
-    };
-    cells.forEach((b,i)=>{
-      b.onpointerdown=e=>b.setPointerCapture(e.pointerId);
-      b.onpointerup=e=>{
-        if(!locked&&near(hole,i)&&document.elementFromPoint(e.clientX,e.clientY)===cells[hole]){
-          tap(i);if(!locked){locked=true;later(200,()=>{locked=false})}
-        }
-      }
-    })
-  }
-  function ovens(){
-    grid(9,3);const on=range(9).map(()=>true);let moves=0;
-    function toggle(i:number){cells.forEach((_,j)=>{if(j===i||near(i,j))on[j]=!on[j]})}
-    shuffle(range(9)).slice(0,3).forEach(toggle);
-    function draw(){
-      cells.forEach((b,j)=>{
-        b.className=on[j]?'hot':'cold';b.ariaPressed=String(on[j]);b.ariaLabel='Horno '+(j+1);
-        b.innerHTML='<span class="oven">'+pic(pizza)+'</span>'
-      });say('Encendidos '+on.filter(Boolean).length+' / 9 · Toques '+moves)
-    }
-    draw();tap=i=>{toggle(i);moves++;draw();if(on.every(Boolean))finish('¡Todo listo en '+moves+' toques!',moves)}
-  }
-  function odd(){
-    let round=0,miss=0;
-    function tray(){
-      const cols=round<3?3:round<6?4:5;
-      grid(cols*cols,cols);const target=rand(cells.length),[a,b]=shuffle(range(pieces.length));
-      cells.forEach((cell,j)=>{const v=j===target?a:b;cell.innerHTML=pic(food(v));cell.ariaLabel=pieces[v]});
-      say('Inmersión '+(round+1)+' / '+R.rounds);
-      tap=i=>{
-        if(i!==target){miss++;cells[i].className='cold';cells[i].disabled=true;say('Busca otra burbuja');return}
-        cells[i].className='lit';locked=true;
-        later(R.cpu,()=>{locked=false;if(++round===R.rounds)finish('¡Lo lograste! Fallos · '+miss,miss);else tray()})
-      }
-    }
-    tray()
-  }
   let garden:ReturnType<typeof import('./garden').createGarden>|undefined;
   function harvest(){
     grid(9,3);garden?.deal(cells);let turn=0,score=0;
@@ -253,7 +187,7 @@ export function mount(root:HTMLElement,nav:Nav,opts?:Record<string,unknown>){
   function start(){
     root.querySelector('.duel')?.remove();
     clearTimeout(timer);board.inert=false;locked=false;end.hidden=true;
-    ({parejas:pairs,tres:three,pedidos:orders,mosaico:mosaic,hornos:ovens,intruso:odd,huerto:harvest})[game]()
+    ({parejas:pairs,tres:three,pedidos:orders,huerto:harvest})[game]()
   }
   root.querySelector<HTMLButtonElement>('#leave')!.onclick=()=>nav.go('/juegos');
   root.querySelector<HTMLButtonElement>('#reset')!.onclick=start;
@@ -276,17 +210,12 @@ export function mount(root:HTMLElement,nav:Nav,opts?:Record<string,unknown>){
       }).catch(e=>console.warn('Vista alternativa de Tres en raya',e));
       end.querySelector('img')!.outerHTML='<div class="faceoff">'+pic(friend('purple_hero'))+'<strong>VS</strong>'+pic(friend('broccoli'))+'</div>';
     }
-    if(game==='intruso'||game==='pedidos'){
+    if(game==='pedidos'){
       const fx=document.createElement('div');fx.className='clubFx';fx.ariaHidden='true';
       fx.innerHTML=range(42).map(i=>'<i style="--n:'+i+';--size:'+(6+i*19%39)+'px;--delay:-'+(i*7%31)+'.2s"></i>').join('');
       root.prepend(fx)
     }
     end.insertAdjacentHTML('afterbegin','<h2>'+title+'</h2><p class="intro">'+hint+'</p>');
-    if(game==='hornos')import('./table').then(({createTable})=>{
-      if(closed)return;
-      table=createTable(root,game);
-      if(cells.length)table.deal(cells)
-    }).catch(error=>{table?.dispose();table=undefined;console.warn('Vista alternativa',error)})
   }
   if(game==='huerto'){
     const play=end.querySelector('button')!;

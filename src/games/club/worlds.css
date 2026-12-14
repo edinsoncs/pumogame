@@ -20,26 +20,6 @@
 [data-arcade=pedidos] section img{inset:22%;width:56%;height:56%}
 [data-arcade=pedidos] section button.lit{background:white;box-shadow:0 0 42px var(--pad),inset 0 0 25px var(--pad);transform:scale(1.055);z-index:1}
 [data-arcade=pedidos] section:after{content:'PUMO';position:absolute;inset:39%;background:#21133c;border-radius:50%;display:grid;place-items:center;z-index:2;pointer-events:none;border:3px solid #fff9;font-size:clamp(13px,3vw,19px)}
-/* Picnic pizza box */
-.pumoClub[data-arcade=mosaico]{background:repeating-linear-gradient(45deg,#c52c3838 0 26px,transparent 26px 52px),repeating-linear-gradient(-45deg,#bf172c40 0 26px,transparent 26px 52px),#fff1c8;color:#632816}
-[data-arcade=mosaico] h1,[data-arcade=mosaico] .clubEnd h2{color:#b5142a;text-shadow:0 3px #fff!important}
-[data-arcade=mosaico] output{background:#642918}
-[data-arcade=mosaico] .clubEnd{background:#fff7dc;border-radius:26px;border:6px double #b5142a;box-shadow:0 10px 0 #b16a3b;max-width:95%}
-[data-arcade=mosaico] section{border:10px solid #c78645;outline:4px solid #834220;background:#874b23;box-shadow:0 12px #64341d,0 20px 34px #611c1655;gap:4px;padding:5px;border-radius:10px}
-[data-arcade=mosaico] section button{touch-action:none;border-radius:6px;box-shadow:inset 0 -4px #a2643944,0 3px #602911}
-[data-arcade=mosaico] section button:disabled{background-color:#643412!important;box-shadow:inset 0 8px 18px #30140599}
-[data-arcade=mosaico] section button.movable{cursor:grab;outline:3px solid #23aa68;outline-offset:-3px}
-[data-arcade=mosaico] header b{color:white}
-/* Underwater search */
-.pumoClub[data-arcade=intruso]{background:repeating-conic-gradient(from 147deg at 46% -14%,#e0fffc10 0deg 5deg,transparent 9deg 17deg),linear-gradient(#00bcd3,#0364a2 45%,#011543)}
-[data-arcade=intruso] .clubFx i,[data-arcade=intruso] section button{border-radius:50%;background:radial-gradient(ellipse at 29% 15%,#fff 0 3%,transparent 8%),radial-gradient(circle at 50% 43%,#c9ffff77 40%,#5adaff99 63%,#b4ffff 72%);box-shadow:inset 0 2px 6px #fff,0 8px 14px #00295b55}
-[data-arcade=intruso] .clubFx i{width:var(--size);height:var(--size);opacity:.37;animation:swim 12s linear infinite}
-@keyframes swim{to{transform:translate(48px,-115vh)}}
-[data-arcade=intruso] section{background:none;gap:6px;padding:0}
-[data-arcade=intruso] section img{inset:14%;width:72%;height:72%}
-[data-arcade=intruso] section button.cold{opacity:.42}
-[data-arcade=intruso] section button.lit{background:#bcff78;animation:popBubble .4s forwards}
-@keyframes popBubble{50%{transform:scale(1.12);box-shadow:0 0 22px #fff}to{transform:scale(.3);opacity:0}}
 @media(max-height:520px) and (orientation:landscape){
  .pumoClub[data-arcade]:not(.seated) section{width:min(94%,85dvh);padding:4px}
  .pumoClub[data-arcade]:not(.seated) main{grid-template-rows:auto auto 1fr auto auto}

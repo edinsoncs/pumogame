@@ -1,0 +1,27 @@
+.curling{position:fixed;inset:0;overflow:hidden;background:#462246;color:#fff9dc;touch-action:none;user-select:none;font:900 clamp(14px,2vw,20px)/1.2 "Arial Rounded MT Bold",system-ui,sans-serif}
+.curling canvas{display:block;cursor:crosshair}
+.curling header,.curling footer,.curling output{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:12px}
+.curling header{top:max(14px,env(safe-area-inset-top));width:94%;justify-content:space-between;pointer-events:none}
+.curling button,.curling b,.curling footer,.curling output{border:2px solid #fff3cf;border-radius:22px;background:#08283eef;color:inherit;padding:10px 16px;box-shadow:0 4px #091c29;font:inherit}
+.curling button{pointer-events:auto;cursor:pointer;background:#5ef6dd;color:#331839}
+.curling button:hover{background:#ffdf71}
+.curling footer{bottom:max(5%,env(safe-area-inset-bottom));flex-direction:column;gap:6px;max-width:84%;white-space:normal;text-align:center;padding:14px 22px}
+.curling strong{font-size:clamp(21px,4vh,36px);color:#7dfbe7}
+.curling footer span{font-size:.86em;font-weight:600}
+.curling output{top:19%;pointer-events:none;background:#ad2443}
+.curling [hidden]{display:none}
+@media(max-height:500px){.curling footer{bottom:3%;flex-direction:row;font-size:13px;padding:6px 12px}.curling header{top:6px}}
+@media(max-width:480px){.curling header{gap:4px}.curling b,.curling header button{padding:9px}}
+.curling footer{width:min(410px,82%);bottom:4%;gap:10px}
+.curling footer span{line-height:1.45}
+.curling aside{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(75%,360px);padding:10px 15px;text-align:center;border-radius:16px;background:#08283eeb;color:white;font-size:14px;pointer-events:none}
+.curling i{display:block;height:7px;margin-top:6px;border-radius:5px;background:#ffffff42;overflow:hidden}
+.curling em{display:block;height:100%;width:0;background:#5ef6dd}
+.curling canvas{touch-action:none;cursor:grab}
+.curling canvas:active{cursor:grabbing}
+.curling output{background:#08283eef;top:15%}
+@media(max-height:500px){.curling footer{width:85%;bottom:3%;font-size:12px}.curling aside{bottom:4px;padding:5px}.curling output{top:22%}}
+.curling footer{width:min(510px,81%);bottom:2.5%;gap:7px;padding:12px 16px}
+.curling strong{font-size:clamp(18px,3.8vh,29px)}
+.curling footer span{font-size:clamp(12px,1.8vh,16px)}
+@media(max-height:500px){.curling footer{width:88%;padding:5px}}

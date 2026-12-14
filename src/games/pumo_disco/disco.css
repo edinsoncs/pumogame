@@ -1,0 +1,14 @@
+.disco{position:fixed;inset:0;overflow:hidden;background:#462246;color:#fff9dc;touch-action:none;user-select:none;font:900 clamp(14px,2vw,20px)/1.2 "Arial Rounded MT Bold",system-ui,sans-serif}
+.disco canvas{display:block;cursor:crosshair}
+.disco header,.disco footer,.disco output{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:12px}
+.disco header{top:max(14px,env(safe-area-inset-top));width:94%;justify-content:space-between;pointer-events:none}
+.disco button,.disco b,.disco footer,.disco output{border:2px solid #fff3cf;border-radius:22px;background:#311743ed;color:inherit;padding:10px 16px;box-shadow:0 4px #29143b;font:inherit}
+.disco button{pointer-events:auto;cursor:pointer;background:#ffbc31;color:#331839}
+.disco button:hover{background:#ffdf71}
+.disco footer{bottom:max(5%,env(safe-area-inset-bottom));flex-direction:column;gap:6px;max-width:84%;white-space:normal;text-align:center;padding:14px 22px}
+.disco strong{font-size:clamp(21px,4vh,36px);color:#ffc531}
+.disco footer span{font-size:.86em;font-weight:600}
+.disco output{top:19%;pointer-events:none;background:#ad2443}
+.disco [hidden]{display:none}
+@media(max-height:500px){.disco footer{bottom:3%;flex-direction:row;font-size:13px;padding:6px 12px}.disco header{top:6px}}
+@media(max-width:480px){.disco header{gap:4px}.disco b,.disco header button{padding:9px}}
