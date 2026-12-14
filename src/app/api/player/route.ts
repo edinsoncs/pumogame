@@ -27,7 +27,7 @@ function db(){
   const app=getApps().find(a=>a.name==='pumo')??initializeApp({
     ...firebaseConfig,...(raw?{credential:cert(JSON.parse(raw))}:{})
   },'pumo');
-  return getFirestore(app,'pumo-games')
+  return getFirestore(app,'game')
 }
 type RecordRow={name:string;score:number;owner:string};
 type Data={player:Player|null;runs:Record<string,Run>;best:Record<string,Record<string,RecordRow>>};
