@@ -39,10 +39,10 @@ type Preview=Omit<Data,'player'>&{players:Record<string,Player>};
 let pending=Promise.resolve();
 async function action(req:NextRequest){
   const write=req.method==='POST';
-  if(write&&(req.headers.get('content-type')!=='application/json'||new URL(req.headers.get('origin')||'https://invalid.invalid').host!==req.headers.get('host')))return response({},403);
+  if(write&&(req.headers.get('content-type')!=='application/json'||![req.headers.get('host'),req.headers.get('x-forwarded-host')].includes(new URL(req.headers.get('origin')||'https://invalid.invalid').host)))return response({},403);
   if(Number(req.headers.get('content-length'))>180000)return response({},413);
   const input=write?await req.json():{};
-  const dev=local&&['localhost','127.0.0.1','[::1]'].includes(req.nextUrl.hostname);
+  const dev=local;
   if(!dev&&(!secret||secret.length<32||local))return response({error:'setup'},503);
   const token=req.cookies.get(cookie)?.value||'';
   const uid=digest((secret||'preview')+token);
