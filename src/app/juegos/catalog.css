@@ -29,6 +29,14 @@
   .c-banner:hover { transform: translateY(-3px); box-shadow: 0 24px 50px rgba(90,30,120,.35); }
   .c-banner img { display: block; width: 100%; }
   .c-banner .m { display: none; }
+  .c-hero { position: relative; margin: 10px 0 8px; border-radius: 30px; overflow: hidden; box-shadow: 0 18px 40px rgba(90,30,120,.28); }
+  .c-track { display: flex; transition: transform .6s cubic-bezier(.4,0,.2,1); }
+  .c-slide { flex: 0 0 100%; display: block; padding: 0; border: 0; background: none; cursor: pointer; }
+  .c-slide img { display: block; width: 100%; height: auto; }
+  .c-dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 8px; }
+  .c-dots button { width: 10px; height: 10px; padding: 0; border: 2px solid #fff; border-radius: 999px; background: rgba(255,255,255,.35); cursor: pointer; transition: width .25s, background .25s; }
+  .c-dots button.on { width: 26px; background: #ffc928; }
+  @media (max-width: 900px) { .c-hero { border-radius: 20px; margin-top: 6px; } .c-dots { bottom: 6px; } .c-dots button { width: 8px; height: 8px; } .c-dots button.on { width: 20px; } }
   .c-row { display: flex; align-items: center; gap: 16px; margin: 22px 0 18px; }
   .c-title { display: flex; align-items: center; gap: 12px; font-size: 34px; margin: 0; white-space: nowrap; }
   .c-title svg { color: #e3173e; font-size: 40px; } .c-title b { color: #e3173e; font-weight: inherit; }

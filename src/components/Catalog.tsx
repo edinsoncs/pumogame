@@ -2,6 +2,7 @@
 // The PUMO GAMES catalog at /juegos: banner, filters, search and one card per game.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import HeroSlides from '@/components/HeroSlides';
 import { FILTERS, GAMES, ICON, cover, gameHref, type IconName } from '@/lib/games';
 
 /** One of the catalog's inline icons. */
@@ -78,10 +79,7 @@ export default function Catalog() {
           <button className="c-ava" onClick={() => router.push('/ranking')} aria-label="Ranking"><Icon name="user" /></button>
         </header>
 
-        <button className="c-banner" onClick={() => go('pumocman')} aria-label="Jugar PumocMan">
-          <img className="d" src="/games/pumocman/catalog/banners/pumoman_desktop.webp" alt="" />
-          <img className="m" src="/games/pumocman/catalog/banners/pumoman_mobile.webp" alt="" />
-        </button>
+        <HeroSlides onPlay={go} />
 
         <div className="c-row">
           <h2 className="c-title"><Icon name="pad" />PUMO GAMES&nbsp;<b>Catálogo</b><i /></h2>
