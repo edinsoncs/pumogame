@@ -357,3 +357,15 @@
   .pp3-root .panel:has([data-ch="roll"]) .who img { animation: pp3-wave .55s ease-in-out 2; }
   @keyframes pp3-wave { 30% { transform: rotate(-12deg); } 70% { transform: rotate(12deg); } }
 }
+
+/* Two tablets: invite code screen */
+.pp3-root .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pp3-root .lbl.netor { margin-top: 18px; }
+.pp3-root .join { display: flex; gap: 10px; justify-content: center; align-items: stretch; flex-wrap: wrap; }
+.pp3-root .join input { width: 9ch; min-height: 56px; border-radius: 14px; border: 0; box-shadow: inset 0 0 0 2px #e4d8ff; background: #fff; color: #5f1fc2; font: inherit; font-size: 28px; font-weight: bold; letter-spacing: .25em; text-align: center; padding: 0 4px 0 12px; }
+.pp3-root .join input:focus-visible { outline: 3px solid #5f1fc2; outline-offset: 2px; }
+.pp3-root .netcode { font-size: 64px; font-weight: bold; letter-spacing: .2em; color: #5f1fc2; text-align: center; padding: 8px 0 8px .2em; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 3px #e4d8ff; margin: 6px auto; max-width: 320px; font-variant-numeric: tabular-nums; }
+.pp3-root .netwait { text-align: center; font-weight: bold; opacity: .8; animation: pp3-netpulse 1.6s ease-in-out infinite; }
+.pp3-root .netmsg { text-align: center; min-height: 1.4em; font-weight: bold; color: #c0262d; margin: 8px 0 0; }
+@keyframes pp3-netpulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .pp3-root .netwait { animation: none; } }

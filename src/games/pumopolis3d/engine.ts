@@ -606,7 +606,9 @@ const MARKUP = `
     <p class="tag">Compra pizzerías y cobra por cada visita. Al final se suman tus monedas y el valor de tus pizzerías y mejoras. ¡Gana quien tenga más!</p>
     <div class="stack">
       <button class="btn go big" data-a="continue" hidden>\uE675 Continuar partida</button>
+      <button class="btn go big" data-a="netresume" hidden>\uE675 Volver a la partida con amigo</button>
       <button class="btn go big" data-a="new">\uE62A Nueva partida</button>
+      <button class="btn gold big" data-a="online">\uE653 Jugar con amigo · 2 tabletas</button>
       <button class="btn ghost" data-a="help">¿Cómo se juega?</button>
     </div>
     <p class="stats"></p>
@@ -629,6 +631,35 @@ const MARKUP = `
       <button class="btn ghost" data-a="home">← Volver</button>
       <button class="btn go big" data-a="start">¡A jugar!</button>
     </div>
+  </div>
+</section>
+
+<section class="scr" data-s="online">
+  <div class="sheet">
+    <div class="identity"><img src="${charImg('pumo')}" alt=""><img src="${charImg('broccoli')}" alt="">Pumo contra Brócoli<span class="seal"><img src="${HOME}emblem.webp" alt="">PUMO</span></div>
+    <h2>Jugar con un amigo</h2>
+    <p class="guide">Cada uno juega en su tableta. Quien crea la partida juega con <b>Pumo</b> y le dice el código al otro, que se une con <b>Brócoli</b>.</p>
+    <div data-net="pick">
+      <h3 class="lbl">Duración de la partida</h3>
+      <div class="chips" data-g="len"></div>
+      <h3 class="lbl">Ayuda durante la partida</h3>
+      <div class="chips" data-g="mode"></div>
+      <div class="row"><button class="btn go big" data-a="host">\uE62A Crear partida</button></div>
+      <h3 class="lbl netor">¿Tu amigo ya tiene un código?</h3>
+      <form class="join" novalidate>
+        <label class="sr" for="pp3-code">Código de 4 números</label>
+        <input id="pp3-code" name="code" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="0000">
+        <button class="btn ghost big" type="submit">Unirme</button>
+      </form>
+    </div>
+    <div data-net="wait" hidden>
+      <h3 class="lbl">Dile este código a tu amigo</h3>
+      <div class="netcode" aria-live="polite"></div>
+      <p class="guide">En su tableta: <b>Jugar con amigo</b> → escribe el código → <b>Unirme</b>. La partida empieza sola cuando entre.</p>
+      <p class="netwait">Esperando a tu amigo…</p>
+    </div>
+    <p class="netmsg" role="status"></p>
+    <div class="row"><button class="btn ghost" data-a="nethome">← Volver</button></div>
   </div>
 </section>
 
@@ -1472,6 +1503,9 @@ export function mount(root, nav, opts) {
   const STOP = { stop: true };
   const snap = G => ({ coins: G.players.map(p => p.coins), pos: G.players.map(p => p.pos), skip: G.players.map(p => p.skip), owner: G.owner.slice(), tops: G.tops.slice(), turn: G.turn, round: G.round, day: G.day, asked: G.ask ? G.ask.p : G.turn });
   const pl = i => L.G.players[i];
+  /** The seat this tablet plays: Pumo (0) alone or as host, Brócoli (1) when it joined a room. */
+  const me = () => (NET ? NET.seat : 0);
+  const mine = i => (NET ? i === NET.seat : pl(i).human);
   const pcol = i => CHARS[pl(i).c].col;
   /** Waits s seconds of game time (shorter in fast mode, frozen while paused). Rejects when the game is left. */
   const wait = s => { const my = RUN; return new Promise((res, rej) => { const tick = () => { if (my !== RUN || dead) return rej(STOP); if (paused) { later(tick, 120); return; } res(); }; later(tick, Math.max(0, s) * 1000 / speed); }); };
@@ -1630,7 +1664,7 @@ export function mount(root, nav, opts) {
     if (E.players.children.length !== G.players.length || E.players.dataset.k !== G.players.map(p => p.c).join()) {
       E.players.dataset.k = G.players.map(p => p.c).join();
       E.players.className = 'players n' + G.players.length;
-      E.players.innerHTML = G.players.map(p => `<button class="pl" data-p="${p.i}" style="--pc:${CHARS[p.c].col}"><span class="seat"><img src="${charImg(p.c)}" alt="">${p.i === 0 ? 'Tú' : p.human ? 'Amigo' : 'Compu'}</span>
+      E.players.innerHTML = G.players.map(p => `<button class="pl" data-p="${p.i}" style="--pc:${CHARS[p.c].col}"><span class="seat"><img src="${charImg(p.c)}" alt="">${p.i === me() ? 'Tú' : p.human ? 'Amigo' : 'Compu'}</span>
         <span class="t"><span class="n">${esc(p.name)}</span><span class="m"><span class="coin"></span><b class="v"></b></span><span class="s"></span></span></button>`).join('');
     }
     G.players.forEach(p => {
@@ -1669,7 +1703,7 @@ export function mount(root, nav, opts) {
   function openPlayer(i) {
     if (!L.G || !V || modalOpen() || podiumOn) return;
     const p = pl(i), lots = SHOPS.filter(j => V.owner[j] === i); sfx.click();
-    modal(`<div class="pcard" style="--pc:${CHARS[p.c].col}"><img src="${charImg(p.c)}" alt=""><div><h3>${esc(p.name)} · ${i === 0 ? "Tú" : p.human ? "Amigo" : "Compu"}</h3><p>Monedas ${coin(V.coins[i])} · Patrimonio ${coin(L.worth(i))}</p></div></div>
+    modal(`<div class="pcard" style="--pc:${CHARS[p.c].col}"><img src="${charImg(p.c)}" alt=""><div><h3>${esc(p.name)} · ${i === me() ? "Tú" : p.human ? "Amigo" : "Compu"}</h3><p>Monedas ${coin(V.coins[i])} · Patrimonio ${coin(L.worth(i))}</p></div></div>
       <div class="lots">${lots.length ? lots.map(j => `<div class="lot" style="--gc:${BARRIOS[SPACES[j].g].col}"><img src="${ingImg(SPACES[j].g)}" alt=""><span>${SPACES[j].name}<small>${bldText(V.tops[j])} · cobra ${L.rent(j)}</small></span></div>`).join('') : '<p class="sm">Todavía no tiene pizzerías.</p>'}</div>`, [{ k: 'ok', label: 'Cerrar', cls: 'ghost' }], 'info');
   }
 
@@ -1733,7 +1767,7 @@ export function mount(root, nav, opts) {
         announceTurn = true;
         V.turn = e.p; V.round = e.round; setWho(e.p); renderHUD(); clearDeal();
         cam.focus = T(e.p).pos;
-        say(`Turno de ${pl(e.p).name}`, pl(e.p).human ? 'Turno en este dispositivo' : 'La compu está jugando…');
+        say(`Turno de ${pl(e.p).name}`, mine(e.p) ? 'Turno en este dispositivo' : pl(e.p).human ? 'Juega en la otra tableta' : 'La compu está jugando…');
         await wait(0.25); break;
       }
       case 'skip': V.skip[e.p] = Math.max(0, V.skip[e.p] - 1); renderHUD(); say(`${pl(e.p).name} sigue en el atasco`, 'Pierde este turno. \uE66B'); floatAt(T(e.p).pos, '\uE683', 'ev'); sfx.jam(); await wait(1.3); break;
@@ -1791,7 +1825,7 @@ export function mount(root, nav, opts) {
         if (e.q >= 0) { flyCoins(chipPt(e.p), chipPt(e.q), 5); later(() => { if (L.G) { sfx.coin(); bumpChip(e.q); } }, 380); T(e.q).cheer = 0.7; }
         else flyCoins(chipPt(e.p), toScreen(v3.set(0, 2.5, -3.1)), 3);
         if (e.why !== 'rent') E.msgS.innerHTML = e.q >= 0 ? `${nm(e.p)} le da ${coin(e.amt)} a ${nm(e.q)}.` : `${nm(e.p)} paga ${coin(e.amt)}.`;
-        if (pl(e.p).human) vib(30);
+        if (mine(e.p)) vib(30);
         await wait(0.75); break;
       }
       case 'rent':
@@ -1812,7 +1846,7 @@ export function mount(root, nav, opts) {
         floatAt(lotP(e.i, v3), `−${e.cost}`, 'dn'); T(e.p).cheer = 1; clearDeal();
         say(e.t === 'aucWin' ? `¡Vendida a ${pl(e.p).name} por ${e.cost}!` : `¡${SPACES[e.i].name} es de ${pl(e.p).name}!`, `Hoy gana ${coin(L.rent(e.i))} por visita. Le quedan ${coin(V.coins[e.p])}.`);
         banner(`<b>¡Pizzería abierta!</b><span>${SPACES[e.i].name} · \uE674 ${BARRIOS[SPACES[e.i].g].dish}</span>`, 1100, 'opening');
-        if (pl(e.p).human) vib(35);
+        if (mine(e.p)) vib(35);
         await wait(0.9);
         if (e.full) { celebrateBarrio(SPACES[e.i].g, pl(e.p).name); await wait(1.5); }
         break;
@@ -1841,8 +1875,8 @@ export function mount(root, nav, opts) {
         cardA = { t0: nowS(), dur: 0.5 / speed }; flyCard.visible = true;
         await wait(0.5);
         flyCard.visible = false; cardA = null;
-        const pr = modal(html, [{ k: 'ok', label: pl(e.p).human ? '¡Vale!' : 'Seguir', cls: 'go' }], 'cardbox');
-        if (pl(e.p).human) await pr; else { const w = wait(2); w.catch(() => {}); await Promise.race([pr, w]); }
+        const pr = modal(html, [{ k: 'ok', label: mine(e.p) ? '¡Vale!' : 'Seguir', cls: 'go' }], 'cardbox');
+        if (mine(e.p)) await pr; else { const w = wait(2); w.catch(() => {}); await Promise.race([pr, w]); }
         closeModal();
         say(c.t, c.d(n => coin(L.cardAmt(n)))); await wait(0.3); break;
       }
@@ -1885,14 +1919,15 @@ export function mount(root, nav, opts) {
       await present();
     } catch (x) { if (x !== STOP) console.error('[pumopolis3d]', x); }
   }
-  function saveGame() { const G = L.G; SAVE.game = !G || G.over ? null : JSON.parse(JSON.stringify(G)); persist(); }
-  /** Sends an answer to the rules, saves, and plays what happened. */
-  function submit(a) {
+  function saveGame() { if (NET) return; const G = L.G; SAVE.game = !G || G.over ? null : JSON.parse(JSON.stringify(G)); persist(); }
+  /** Sends an answer to the rules, saves, and plays what happened. remote: it came from the other tablet. */
+  function submit(a, remote = false) {
     if (!L.G || L.G.over || !a) return;
     E.acts.innerHTML = ''; pending = null; E.tip.textContent = '';
     const before = L.G.ask;
     const evs = L.input(a);
-    if (!evs.length && L.G.ask === before) return present();     // the rules refused it: ask again
+    if (!evs.length && L.G.ask === before) return remote ? resyncNet() : present();     // the rules refused it: ask again
+    if (NET) { if (remote) NET.n++; else netSend(a); }
     saveGame();
     return pump(evs);
   }
@@ -1941,6 +1976,13 @@ export function mount(root, nav, opts) {
       if (my !== RUN) return;
       return submit(L.cpu());
     }
+    if (NET && k.p !== NET.seat) {
+      E.acts.innerHTML = ''; E.tip.textContent = '';
+      say(`Turno de ${p.name}`, k.k === 'tradeReply' ? `${nm(k.p)} está pensando tu propuesta…` : 'Está decidiendo en la otra tableta…');
+      const a = await nextRemote();
+      if (my !== RUN) { if (NET) NET.inbox.unshift(a); return; }
+      return submit(a, true);
+    }
     const sug = G.kids ? L.suggest() : null, H = key => sug === key;
     const tip = t => { E.tip.textContent = G.kids ? '\uE661 Pumo dice: ' + t : ''; };
     let r;
@@ -1957,7 +1999,7 @@ export function mount(root, nav, opts) {
             { duration: 480, easing: 'ease-out' });
         }
       }
-      say(k.p === 0 ? '¡Es tu turno!' : `¡Turno de ${p.name}!`, many && k.p !== 0 ? `Pásale el dispositivo a quien juega con ${nm(k.p)}.` : 'Toca el dado para avanzar por la ciudad.');
+      say(k.p === me() ? '¡Es tu turno!' : `¡Turno de ${p.name}!`, many && !NET && k.p !== 0 ? `Pásale el dispositivo a quien juega con ${nm(k.p)}.` : 'Toca el dado para avanzar por la ciudad.');
       const canTrade = tune.trades_per_turn - G.trades > 0 && SHOPS.some(i => G.owner[i] >= 0);
       const can = L.buildable(k.p), wise = G.kids && can.some(i => p.coins - L.buildCost(i) >= 150);
       if (wise) tip('puedes construir para cobrar más por visita.');
@@ -2014,8 +2056,9 @@ export function mount(root, nav, opts) {
   // ---- Screens and game lifecycle ----
   function goTitle() {
     RUN++; pending = null; paused = false; closeModal(); root.dataset.end = ''; E.acts.innerHTML = ''; clearDeal();
-    L.drop(); titlePose(); show('title');
+    stopNet(); L.drop(); titlePose(); show('title');
     $('[data-a="continue"]').hidden = !SAVE.game;
+    $('[data-a="netresume"]').hidden = !netSession();
     const st = SAVE.stats; $('.stats').textContent = st.games ? `Partidas: ${st.games} · Ganadas por ti: ${st.wins}` : '';
     const n = $('.title .note'); n.hidden = !saveNote; n.textContent = saveNote;
     cam.snap = true;
@@ -2031,11 +2074,148 @@ export function mount(root, nav, opts) {
         ${choices.map(([key, label]) => `<button data-rv="${c}" data-who="${key}" aria-pressed="${(s.rivals[c] || 'off') === key}">${label}</button>`).join('')}
       </div>`).join('');
     $('.lineup').textContent = 'Tú contra ' + new Intl.ListFormat('es').format(chosen.map(c => CHARS[c].name));
-    const lens = [['quick', T2('\uE662 Rápida', `${tune.quick_rounds} rondas · empiezas con ${tune.quick_lots} pizzerías`)], ['short', T2('Corta', `${Math.max(3, tune.rounds - 4)} rondas`)], ['normal', T2('Normal', `${tune.rounds} rondas`)], ['long', T2('Larga', `${tune.rounds + 8} rondas`)]];
-    $('[data-g="len"]').innerHTML = lens.map(([k, n]) => `<button class="chip${s.len === k ? ' on' : ''}" aria-pressed="${s.len === k}" data-chip="len" data-v="${k}">${n}</button>`).join('');
-    const modes = [['kids', T2('\uE63B Peques', 'Con consejos de Pumo')], ['normal', T2('\uE62F Normal', 'Sin consejos')]];
-    $('[data-g="mode"]').innerHTML = modes.map(([k, n]) => `<button class="chip${s.mode === k ? ' on' : ''}" aria-pressed="${s.mode === k}" data-chip="mode" data-v="${k}">${n}</button>`).join('');
+    fillChips('setup');
     show('setup');
+  }
+  /** Length and help chips of the setup or online screen. */
+  function fillChips(scr) {
+    const s = SAVE.setup, T2 = (a, b) => `${a}<small>${b}</small>`;
+    const lens = [['quick', T2('\uE662 Rápida', `${tune.quick_rounds} rondas · empiezas con ${tune.quick_lots} pizzerías`)], ['short', T2('Corta', `${Math.max(3, tune.rounds - 4)} rondas`)], ['normal', T2('Normal', `${tune.rounds} rondas`)], ['long', T2('Larga', `${tune.rounds + 8} rondas`)]];
+    $(`[data-s="${scr}"] [data-g="len"]`).innerHTML = lens.map(([k, n]) => `<button class="chip${s.len === k ? ' on' : ''}" aria-pressed="${s.len === k}" data-chip="len" data-v="${k}">${n}</button>`).join('');
+    const modes = [['kids', T2('\uE63B Peques', 'Con consejos de Pumo')], ['normal', T2('\uE62F Normal', 'Sin consejos')]];
+    $(`[data-s="${scr}"] [data-g="mode"]`).innerHTML = modes.map(([k, n]) => `<button class="chip${s.mode === k ? ' on' : ''}" aria-pressed="${s.mode === k}" data-chip="mode" data-v="${k}">${n}</button>`).join('');
+  }
+
+  // ---- Two tablets: both run the same seeded rules, so only the decisions travel through a room ----
+  const NET_KEY = 'pumopolis.net', API = '/api/pumopolis/room';
+  let NET = null, netWait = null, netTimer = 0, lobby = null;
+  const netSession = () => { try { const s = JSON.parse(localStorage.getItem(NET_KEY)); return s && /^\d{4}$/.test(s.code) && (s.seat === 0 || s.seat === 1) && typeof s.token === 'string' ? s : null; } catch (e) { return null; } };
+  const netSave = s => { try { if (s) localStorage.setItem(NET_KEY, JSON.stringify(s)); else localStorage.removeItem(NET_KEY); } catch (e) { /* storage blocked */ } };
+  async function netCall(body, query = '') {
+    try {
+      const res = await fetch(API + query, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' } : { cache: 'no-store' });
+      return { ok: res.ok, status: res.status, data: await res.json().catch(() => ({})) };
+    } catch (e) { return { ok: false, status: 0, data: {} }; }
+  }
+  const netError = r => r.status === 503 ? 'El juego entre tabletas no está disponible ahora.' : 'Sin conexión. Revisa el wifi e inténtalo otra vez.';
+  const netMsg = t => { $('.netmsg').textContent = t; };
+  function stopNet() { NET = null; netWait = null; lobby = null; clearTimeout(netTimer); timers.delete(netTimer); }
+  function leaveNet() {
+    const s = NET || lobby;
+    if (s) netCall({ action: 'leave', code: s.code, token: s.token });
+    netSave(null); stopNet();
+  }
+
+  function openOnline() {
+    stopNet(); fillChips('online');
+    $('[data-net="pick"]').hidden = false; $('[data-net="wait"]').hidden = true; netMsg('');
+    show('online');
+  }
+  function showLobby(lb) {
+    lobby = lb; $('.netcode').textContent = lb.code;
+    $('[data-net="pick"]').hidden = true; $('[data-net="wait"]').hidden = false; netMsg('');
+    const tick = async () => {
+      if (dead || lobby !== lb || screen !== 'online') return;
+      const r = await netCall(null, `?code=${lb.code}&from=0`);
+      if (dead || lobby !== lb || screen !== 'online') return;
+      if (r.ok && r.data.status === 'playing') { lobby = null; return startNet(lb, r.data); }
+      if (r.status === 404 || r.data.status === 'closed') { lobby = null; netSave(null); $('[data-net="wait"]').hidden = true; $('[data-net="pick"]').hidden = false; return netMsg('La sala se cerró. Crea otra partida.'); }
+      netTimer = later(tick, 1500);
+    };
+    tick();
+  }
+  async function hostRoom() {
+    netMsg('Creando la partida…');
+    const r = await netCall({ action: 'create', len: SAVE.setup.len, mode: SAVE.setup.mode });
+    if (dead || screen !== 'online') return;
+    if (!r.ok) return netMsg(netError(r));
+    const lb = { code: r.data.code, seat: 0, token: r.data.token };
+    netSave(lb); showLobby(lb);
+  }
+  async function joinRoom(code) {
+    if (!/^\d{4}$/.test(code)) return netMsg('Escribe los 4 números del código.');
+    netMsg('Entrando…');
+    const r = await netCall({ action: 'join', code });
+    if (dead || screen !== 'online') return;
+    if (!r.ok) return netMsg(r.status === 404 ? 'No encontramos esa partida. Revisa el código.' : r.status === 409 ? 'Esa partida ya tiene dos jugadores.' : netError(r));
+    const s = { code, seat: 1, token: r.data.token };
+    netSave(s); startNet(s, r.data);
+  }
+  async function resumeNet() {
+    const s = netSession(); if (!s) return;
+    toast('Conectando…');
+    const r = await netCall(null, `?code=${s.code}&from=0`);
+    if (dead) return;
+    if (!r.ok && r.status !== 404) { toast(netError(r), 2600); return; }
+    if (!r.ok || r.data.status === 'closed') { netSave(null); goTitle(); toast('Esa partida ya terminó.', 2200); return; }
+    if (r.data.status === 'waiting') { openOnline(); showLobby(s); return; }
+    startNet(s, r.data);
+  }
+  /** Rebuilds the game from the room's seed and every decision so far, then keeps listening. */
+  function startNet(s, room) {
+    stopNet();
+    announceTurn = true;
+    RUN++; pending = null; paused = false; closeModal(); root.dataset.end = ''; saveNote = '';
+    L.rng.set(room.seed);
+    L.newGame({ rivals: { broccoli: 'friend' }, len: room.setup.len, mode: room.setup.mode });
+    let evs = L.run();
+    for (const m of room.moves) L.input(m.a);
+    if (L.G.over) { L.drop(); netSave(null); goTitle(); toast('Esa partida ya terminó.', 2200); return; }
+    if (room.moves.length) evs = [];
+    NET = { ...s, n: room.total, seen: room.total, inbox: [], out: [], busy: false, closed: false };
+    showBoard(room.moves.length ? 'Seguimos la partida' : '¡Bienvenidos a PumoPolis!', `Juegas con ${CHARS[s.seat ? 'broccoli' : 'pumo'].name} · sala ${s.code}`);
+    pollNet(NET);
+    pump(evs);
+  }
+  function pollNet(net) {
+    const tick = async () => {
+      if (dead || NET !== net) return;
+      const r = await netCall(null, `?code=${net.code}&from=${net.seen}`);
+      if (dead || NET !== net) return;
+      if (r.ok) {
+        for (const m of r.data.moves) { if (m.n < net.seen) continue; if (m.s !== net.seat) net.inbox.push(m.a); net.seen = m.n + 1; }
+        if (netWait && net.inbox.length) { const w = netWait; netWait = null; w(net.inbox.shift()); }
+        if (r.data.status === 'closed') return friendLeft(net);
+      } else if (r.status === 404) return friendLeft(net);
+      netTimer = later(tick, 1000);
+    };
+    tick();
+  }
+  function nextRemote() {
+    if (NET.inbox.length) return Promise.resolve(NET.inbox.shift());
+    return new Promise(res => { netWait = res; });
+  }
+  function netSend(a) { NET.out.push({ n: NET.n++, a }); flushNet(NET); }
+  async function flushNet(net) {
+    if (net.busy || !net.out.length || dead || NET !== net) return;
+    net.busy = true;
+    const m = net.out[0];
+    const r = await netCall({ action: 'move', code: net.code, token: net.token, n: m.n, a: m.a });
+    net.busy = false;
+    if (NET !== net) return;
+    if (r.ok) { net.out.shift(); return flushNet(net); }
+    if (r.status === 404 || r.status === 401) return friendLeft(net);
+    if (r.status === 409) return resyncNet();
+    toast('Sin conexión: reintentando…', 1400);
+    later(() => flushNet(net), 1500);
+  }
+  /** The two tablets disagree: start again from what the room says. */
+  async function resyncNet() {
+    const s = NET && { code: NET.code, seat: NET.seat, token: NET.token };
+    if (!s) return;
+    stopNet(); toast('Sincronizando con la otra tableta…', 1800);
+    const r = await netCall(null, `?code=${s.code}&from=0`);
+    if (dead) return;
+    if (r.ok && r.data.status === 'playing') startNet(s, r.data); else { netSave(null); goTitle(); }
+  }
+  function friendLeft(net) {
+    if (NET !== net || net.closed) return;
+    net.closed = true;
+    if (!L.G || L.G.over) return;
+    netSave(null);
+    RUN++; pending = null; E.acts.innerHTML = '';
+    modal('<h3>Tu amigo salió de la partida</h3><p>La otra tableta cerró la sala. Pueden crear una nueva cuando quieran.</p>', [{ k: 'ok', label: 'Menú', cls: 'go' }], 'info')
+      .then(() => { closeModal(); stopNet(); goTitle(); });
   }
   function startGame(resume) {
     announceTurn = true;
@@ -2047,6 +2227,14 @@ export function mount(root, nav, opts) {
       if (!params.has('seed')) L.rng.set((SEED + SAVE.stats.started * 2654435761) >>> 0);
       SAVE.stats.started++; L.newGame(SAVE.setup);
     }
+    showBoard(resume && ok ? 'Seguimos la partida' : '¡Bienvenidos a PumoPolis!', L.G.quick && !ok ? `Cada jugador empieza con ${tune.quick_lots} pizzerías.` : '');
+    let evs = [];
+    try { if (!L.G.ask) evs = L.run(); } catch (e) { console.error('[pumopolis3d]', e); SAVE.game = null; persist(); goTitle(); return; }
+    saveGame();
+    pump(evs);
+  }
+  /** Puts the pieces of L.G on a fresh board and shows the game screen. */
+  function showBoard(title, sub) {
     const G = L.G;
     podiumOn = false; if (podium) podium.visible = false; fountain.visible = deck.visible = true; die.visible = false; dieA = null; rain = 0;
     for (const c in toks) { toks[c].g.visible = false; toks[c].cheer = 0; toks[c].big = toks[c].bigTo = 1; }
@@ -2054,21 +2242,18 @@ export function mount(root, nav, opts) {
     G.players.forEach(p => { toks[p.c].g.visible = true; });
     for (const i of SHOPS) setLot(i, false);
     arrange(false); E.players.innerHTML = ''; renderHUD(); clearDeal(); E.acts.innerHTML = '';
-    setWho(G.ask ? G.ask.p : G.turn); say(resume && ok ? 'Seguimos la partida' : '¡Bienvenidos a PumoPolis!', G.quick && !ok ? `Cada jugador empieza con ${tune.quick_lots} pizzerías.` : '');
+    setWho(G.ask ? G.ask.p : G.turn); say(title, sub);
     cam.focus = null; cam.yaw = 0; cam.pitch = 0; cam.zoom = 1;
     show('game'); cam.snap = true; measureInsets();
-    let evs = [];
-    try { if (!G.ask) evs = L.run(); } catch (e) { console.error('[pumopolis3d]', e); SAVE.game = null; persist(); goTitle(); return; }
-    saveGame();
-    pump(evs);
   }
   async function endGame() {
     const G = L.G, my = RUN, order = L.ranking(), win = pl(order[0].i);
-    submitScore(order.find(o=>o.i===0)?.w);
-    SAVE.stats.games++; if (win.i === 0) SAVE.stats.wins++; SAVE.game = null; persist();
+    const net = !!NET;
+    submitScore(order.find(o=>o.i===me())?.w);
+    SAVE.stats.games++; if (win.i === me()) SAVE.stats.wins++; if (net) netSave(null); else SAVE.game = null; persist();
     V = snap(G); for (const i of SHOPS) setLot(i, true); renderHUD();
     E.acts.innerHTML = ''; clearDeal(); closeModal(); pending = null;
-    const title = win.i === 0 ? '¡Ganaste, Pumo!' : `¡Ganó ${esc(win.name)}!`;
+    const title = win.i === me() ? (net ? '¡Ganaste!' : '¡Ganaste, Pumo!') : `¡Ganó ${esc(win.name)}!`;
     say(title, esc(G.why)); cam.focus = null;
     await wait(0.9);
     buildPodium().visible = true; fountain.visible = deck.visible = false; die.visible = false; podiumOn = true; activeRing.visible = false;
@@ -2082,9 +2267,10 @@ export function mount(root, nav, opts) {
     const r = await modal(`<h3>${title}</h3><p class="sm">${esc(G.why)}</p>
       <div class="pod">${order.map((o, k) => { const p = pl(o.i); return `<div class="pr" style="--pc:${CHARS[p.c].col}"><span class="pos">${medal[k]}</span><img src="${charImg(p.c)}" alt=""><span class="nm">${esc(p.name)}<small>${coin(o.coins)} + \uE674 ${o.lots} · cobró ${p.st.rent} · mejor barrio: ${best(p)}</small></span><span class="w">${o.w}<small>total</small></span></div>`; }).join('')}</div>
       <p class="sm">Partidas jugadas: ${SAVE.stats.games} · Ganadas por ti: ${SAVE.stats.wins}</p>`,
-      [{ k: 'menu', label: 'Menú', cls: 'ghost' }, { k: 'again', label: 'Otra vez', cls: 'go' }], 'end inset');
+      [{ k: 'menu', label: 'Menú', cls: 'ghost' }, { k: 'again', label: net ? 'Nueva sala' : 'Otra vez', cls: 'go' }], 'end inset');
     if (my !== RUN) return;
     closeModal(); root.dataset.end = '';
+    if (net) { stopNet(); if (r === 'again') { goTitle(); openOnline(); } else goTitle(); return; }
     if (r === 'again') startGame(false); else goTitle();
   }
   function setSpeed(fast) { SAVE.fast = fast; speed = fast ? 2.2 : 1; const b = $('[data-a="speed"]'); b.textContent = fast ? '\uE63C' : '\uE675'; b.classList.toggle('on', fast); }
@@ -2111,6 +2297,10 @@ export function mount(root, nav, opts) {
       else if (k === 'back') { if (helpBack === 'game' && L.G) { show('game'); paused = false; } else goTitle(); }
       else if (k === 'home') goTitle();
       else if (k === 'start') startGame(false);
+      else if (k === 'online') openOnline();
+      else if (k === 'host') hostRoom();
+      else if (k === 'netresume') resumeNet();
+      else if (k === 'nethome') { if (lobby) leaveNet(); goTitle(); }
       else if (k === 'speed') { setSpeed(!SAVE.fast); persist(); toast(SAVE.fast ? 'Velocidad rápida' : 'Velocidad normal'); }
       else if (k === 'view') {
         if (cam.yaw || cam.pitch || cam.zoom !== 1) { cam.yaw = 0; cam.pitch = 0; cam.zoom = 1; cam.mode = 'over'; } else cam.mode = cam.mode === 'auto' ? 'over' : 'auto';
@@ -2137,16 +2327,23 @@ export function mount(root, nav, opts) {
       $(`[data-rv="${c}"][data-who="${who.dataset.who}"]`).focus({ preventScroll: true });
       return;
     }
-    const chip = tg.closest('[data-chip]'); if (chip) { ac(); sfx.click(); SAVE.setup[chip.dataset.chip] = chip.dataset.v; persist(); openSetup(); $(`[data-chip="${chip.dataset.chip}"][data-v="${chip.dataset.v}"]`).focus({ preventScroll: true }); }
+    const chip = tg.closest('[data-chip]'); if (chip) { ac(); sfx.click(); SAVE.setup[chip.dataset.chip] = chip.dataset.v; persist(); if (screen === 'online') fillChips('online'); else openSetup(); $(`[data-s="${screen}"] [data-chip="${chip.dataset.chip}"][data-v="${chip.dataset.v}"]`).focus({ preventScroll: true }); }
   });
+  on(root, 'submit', e => {
+    const f = e.target.closest('.join'); if (!f) return;
+    e.preventDefault(); ac(); sfx.click(); joinRoom(f.code.value.trim());
+  });
+  on(root, 'input', e => { if (e.target.id === 'pp3-code') { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); netMsg(''); } });
   function openPause() {
     if (modalOpen() || !L.G || podiumOn) return;
     paused = true;
-    modal('<h3>Pausa</h3><p>La partida se guarda sola en este dispositivo.</p>', [{ k: 'go', label: '\uE675 Seguir', cls: 'go' }, { k: 'help', label: '¿Cómo se juega?', cls: 'ghost' }, { k: 'menu', label: 'Menú', cls: 'ghost' }, { k: 'games', label: '← Juegos', cls: 'ghost' }], 'pause').then(r => {
+    const net = NET ? `<p>Sala <b>${NET.code}</b>. Si vas al menú, puedes volver con «Volver a la partida con amigo».</p>` : '<p>La partida se guarda sola en este dispositivo.</p>';
+    modal('<h3>Pausa</h3>' + net, [{ k: 'go', label: '\uE675 Seguir', cls: 'go' }, { k: 'help', label: '¿Cómo se juega?', cls: 'ghost' }, { k: 'menu', label: 'Menú', cls: 'ghost' }, ...(NET ? [{ k: 'leave', label: 'Terminar partida con amigo', cls: 'ghost' }] : []), { k: 'games', label: '← Juegos', cls: 'ghost' }], 'pause').then(r => {
       closeModal();
       if (r === 'help') { helpBack = 'game'; show('help'); return; }
       paused = false;
-      if (r === 'menu') goTitle(); else if (r === 'games') { persist(); nav.go('/juegos'); }
+      if (r === 'leave') { leaveNet(); goTitle(); }
+      else if (r === 'menu') goTitle(); else if (r === 'games') { persist(); nav.go('/juegos'); }
     });
   }
   on(window, 'keydown', e => {
