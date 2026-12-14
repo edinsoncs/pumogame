@@ -72,12 +72,17 @@ async function action(req:NextRequest){
     return res
   }
   if(!current)return response({},401);
-  if(!write&&game&&validGame(game)){
-    const order=lower(game)?1:-1;
-    const rows=files?Object.values(files.best[game]||{}).sort((a,b)=>order*(a.score-b.score)).slice(0,50):
-      (await store!.collection('boards/'+game+'/entries').orderBy('score',order===1?'asc':'desc').limit(50).get()).docs.map(d=>d.data());
-    return response(rows.map(r=>({name:r.name,score:r.score,mine:r.owner===uid})))
+  const board=async(id:string)=>{
+    const order=lower(id)?1:-1;
+    const rows=files?Object.values(files.best[id]||{}).sort((a,b)=>order*(a.score-b.score)).slice(0,50):
+      (await store!.collection('boards/'+id+'/entries').orderBy('score',order===1?'asc':'desc').limit(50).get()).docs.map(d=>d.data() as RecordRow);
+    return rows.map(r=>({name:r.name,score:r.score,mine:r.owner===uid}))
+  };
+  if(!write&&game==='all'){
+    const all=await Promise.all(games.map(async g=>[g.id,await board(g.id)] as const));
+    return response(Object.fromEntries(all))
   }
+  if(!write&&game&&validGame(game))return response(await board(game))
   if(write&&input.action==='photo'){
     const player={...current};
     if(input.photo===null)delete player.photo;
